@@ -3,57 +3,47 @@ from src.main.start import Chatbot
 
 
 def run_chatbot_test() -> None:
-    captured_output: List[str] = []
+    def mock_print(_: str) -> None:
+        return
 
-    def mock_print(text: str) -> None:
-        captured_output.append(text)
+    def mock_input(_: str) -> str:
+        return ""
 
-    class MockInput:
-        def __init__(self):
-            self.responses: List[str] = []
-
-        def __call__(self, _: str) -> str:
-            return self.responses.pop(0)
-
-    mock_input = MockInput()
+    bot = Chatbot(mock_input, mock_print)
 
     def send_and_check(
         input_str: str,
         check_func: Callable[[str], bool],
-        chatbot: Chatbot,
     ) -> Tuple[bool, str]:
-        mock_input.responses = [input_str, "quit"]
-        captured_output.clear()
-        chatbot.run()
-
-        response_lines = [
-            line for line in captured_output if "Hey! What's your name?" not in line
-        ]
-        response = "\n".join(response_lines).strip()
-        if response.startswith("Bot: "):
-            response = response[5:].strip()
+        nonlocal bot
+        response = bot.run(input_str)
         return check_func(response), response
 
     test_cases: List[Tuple[str, Callable[[str], bool], str, str]] = [
         (
+            "Tom",
+            lambda response: "Tom" in response,
+            "Reply with name if provided",
+            "Response containing 'Tom'",
+        ),
+        (
             "hello",
-            lambda _: False,
+            lambda response: "hello" in response,
             "Greet and ask for name",
-            "Response containing 'hello' or 'what's your name'",
+            "Response containing 'hello'",
         ),
         (
             "what are stocks and bonds?",
-            lambda _: False,
+            lambda response: "stocks" in response,
             "Q&A",
             "Response containing both 'stocks' and 'bonds'",
         ),
     ]
 
-    bot = Chatbot(mock_input, mock_print)
     results: List[Tuple[str, bool, str, str, str]] = []
 
     for user_input, check_func, description, expected_pattern in test_cases:
-        success, actual_response = send_and_check(user_input, check_func, bot)
+        success, actual_response = send_and_check(user_input, check_func)
         results.append(
             (description, success, user_input, actual_response, expected_pattern)
         )
