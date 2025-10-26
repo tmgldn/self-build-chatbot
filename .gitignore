@@ -1,6 +1,6 @@
 ## Taken from https://github.com/github/gitignore/blob/main/Python.gitignore
 
-# Byte-compiled / optimized / DLL files
+# Byte-compiled / optimised / DLL files
 __pycache__/
 *.py[codz]
 *$py.class

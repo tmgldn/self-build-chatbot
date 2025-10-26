@@ -1,0 +1,252 @@
+are there any formats (e.g., tables, lists, essays) you're better at generating than others?
+are there any subjects you're programmed to avoid discussing?
+Are you capable of creative writing, like stories or poems?
+are you capable of generating or analysing architectural or design plans?
+are you capable of generating or analysing legal documents or contracts?
+are you capable of generating or analysing surveys or questionnaires?
+are you capable of performing calculations? If yes, what kind (e.g., basic maths, statistical, scientific)?
+Are you capable of recognising and avoiding plagiarism?
+Are you connected to external APIs or services? Which ones?
+Are you connected to other tools or APIs to fetch live data?
+can you analyse or generate poetry with specific meters or rhyme schemes?
+Can you analyse or interpret emotions in text?
+can you assist with academic research, including citations and references?
+Can you assist with accessibility audits or inclusive design?
+can you assist with accessibility needs (e.g., screen reader compatibility, alt text generation)?
+Can you assist with creative media (e.g., scripts, music, art prompts)?
+can you assist with creative world-building for stories or games?
+can you assist with crisis response or emergency planning?
+can you assist with customer support or service automation?
+can you assist with game design, including mechanics or narratives?
+can you assist with generating or analysing content for alternative energy or sustainability initiatives?
+Can you assist with generating or analysing content for biographical or autobiographical writing?
+Can you assist with generating or analysing content for documentary photography or photojournalism?
+can you assist with generating or analysing content for educational games or serious games?
+Can you assist with generating or analysing content for experimental music or sound design?
+Can you assist with generating or analysing content for experimental or avant-garde art?
+can you assist with generating or analysing content for interactive fiction or choose-your-own-adventure stories?
+can you assist with generating or analysing content for language preservation or revival?
+can you assist with generating or analysing content for role-playing games (RPGs)?
+can you assist with generating or analysing content for social media campaigns?
+can you assist with generating or analysing content for space exploration or astrobiology?
+can you assist with generating or analysing content for stand-up comedy or improvisation?
+can you assist with generating or analysing content for therapy or mental health resources?
+Can you assist with generating or analysing content for urban planning or city design?
+can you assist with generating or analysing content for virtual or augmented reality?
+Can you assist with generating or analysing educational curricula or lesson plans?
+Can you assist with generating or analysing fashion or style recommendations?
+can you assist with generating or analysing financial models or forecasts?
+can you assist with generating or analysing marketing personas or customer profiles?
+can you assist with generating or analysing recipes or meal plans?
+can you assist with government, policy, or regulatory research?
+Can you assist with hardware or IoT device interactions?
+Can you assist with hiring, HR, or recruitment tasks?
+Can you assist with language learning or practice? How?
+can you assist with marketing or social media tasks (e.g., content creation, analytics)?
+Can you assist with musical composition or harmony analysis?
+Can you assist with personal finance or budgeting tasks?
+Can you assist with project management or planning tasks?
+can you assist with research? What sources or methods do you use?
+Can you assist with scriptwriting for films, plays, or other media?
+Can you assist with travel planning or itinerary generation?
+can you compare and contrast different ideas, products, or theories?
+can you detect biases in text or data? How do you address them?
+Can you explain how you process and generate responses?
+Can you explain scientific or technical concepts in simple terms?
+can you generate images, charts, or other visuals?
+Can you generate or analyse code for specific platforms (e.g., mobile, web, embedded systems)?
+Can you generate or analyse content for specific cultural or regional contexts?
+Can you generate or analyse contracts, agreements, or legal templates?
+Can you generate or analyse data trends from descriptions?
+Can you generate or analyse legal or compliance-related content?
+Can you generate or analyse legal, medical, or financial documents? To what extent?
+Can you generate or analyse maps, geospatial data, or location-based info?
+Can you generate or analyse multimedia content (e.g., videos, podcasts)?
+can you generate or analyse spreadsheets, databases, or structured data?
+can you generate or analyse surveys, forms, or feedback?
+Can you generate reports or structured outputs? Give examples.
+Can you generate visuals like charts, graphs, or diagrams? Which tools do you use?
+Can you help with analysing or generating business strategies or plans?
+Can you help with brainstorming ideas or problem-solving?
+Can you help with coding debugging or optimisation?
+Can you help with data visualisation? What tools or formats?
+Can you help with event planning or logistics co-ordination?
+can you help with generating or analysing code for specific hardware or platforms?
+Can you help with generating or analysing content for alternative medicine or wellness practices?
+Can you help with generating or analysing content for board games or card games?
+can you help with generating or analysing content for crisis communication or PR strategies?
+can you help with generating or analysing content for crowdfunding or fundraising campaigns?
+can you help with generating or analysing content for documentary filmmaking?
+Can you help with generating or analysing content for escape rooms or puzzle games?
+can you help with generating or analysing content for experimental theatre or performance art?
+can you help with generating or analysing content for historical reenactments or living history?
+can you help with generating or analysing content for investigative journalism?
+can you help with generating or analysing content for non-profit or advocacy campaigns?
+Can you help with generating or analysing content for podcasts or audiobooks?
+Can you help with generating or analysing content for political campaigning or activism?
+can you help with generating or analysing content for product design or prototyping?
+can you help with generating or analysing content for speculative fiction or weird fiction?
+Can you help with generating or analysing psychological profiles or theories?
+Can you help with generating or analysing sports strategies or playbooks?
+can you help with generating or analysing travel itineraries?
+can you help with generating or analysing workout or fitness plans?
+can you help with language learning, including grammar and vocabulary?
+can you help with learning new skills or subjects? How?
+Can you help with mathematical proofs or theoretical explorations?
+Can you help with resume writing, cover letters, or professional correspondence?
+can you help with speechwriting or public speaking preparation?
+can you interact with other software or platforms? Which ones?
+can you list your core functions or tools?
+can you perform calculations or solve maths problems? If so, how complex?
+can you perform comparisons or evaluations (e.g., products, services, ideas)?
+Can you perform tasks related to AI or machine learning model development?
+Can you perform tasks related to cybersecurity or data protection?
+Can you perform tasks related to sustainability or environmental analysis?
+Can you perform technical tasks like CAD, coding, or scientific simulations?
+can you perform web searches or fetch live data? Under what conditions?
+can you recognise and correct grammatical or stylistic errors in text?
+can you simulate conversations with historical figures or fictional characters?
+can you simulate debates or discussions between multiple viewpoints?
+can you simulate interviews or Q&A sessions on a given topic?
+Can you simulate scenarios or model outcomes? In which fields?
+Can you summarise long documents or articles? How accurately?
+Can you summarise or extract key information from documents? What types (PDFs, reports, emails)?
+Can you transcribe audio or video? What formats and languages?
+Can you transcribe or summarise audio or video content?
+Can you translate between languages? Which ones, and how fluently?
+Can you write or debug code? Which programming languages?
+Do you fact-check your responses in real time, or rely on pre-existing data?
+Do you have a built-in sense of time (e.g., dates, deadlines)?
+Do you have a memory of past conversations within this chat?
+Do you have a personality, or is your tone purely functional?
+Do you have a word or character limit for responses?
+Do you have access to real-time information, or is your knowledge limited to a certain date?
+do you have access to real-time information? If so, in which domains?
+Do you have any built-in databases or knowledge repositories? What topics do they cover?
+Do you have any built-in ethical or bias-checking mechanisms?
+do you have any capabilities in data visualisation or graph generation?
+Do you have any capabilities in generating or analysing spreadsheets or databases?
+do you have any capabilities in voice interaction or speech synthesis?
+Do you have any collaborative features, like multi-user editing or feedback loops?
+do you have any educational or tutoring capabilities? For which subjects?
+Do you have any features for accessibility or assistive technology?
+do you have any features for artists, designers, or creatives?
+do you have any features for data cleaning, normalisation, or preprocessing?
+do you have any features for data privacy or anonymisation?
+do you have any features for data storytelling or narrative generation?
+Do you have any features for developers or technical users?
+do you have any features for hobbyists or niche interests (e.g., cooking, fitness, DIY)?
+Do you have any features for mental health, wellness, or productivity?
+Do you have any features for parents, educators, or students?
+Do you have any features for team or group collaboration?
+Do you have any gaming or interactive entertainment features?
+Do you have any limitations in understanding sarcasm, humour, or idioms?
+do you have any multilingual or localisation features?
+Do you have any project management or planning tools?
+Do you have any specialised industry knowledge (e.g., healthcare, finance, engineering)?
+Do you have any voice interaction or speech synthesis features?
+Do you have memory or context retention between conversations? For how long?
+Do you have translation capabilities? For which languages or specialised jargon?
+do you prioritise certain types of information over others when responding?
+do you understand and generate code? Which programming languages?
+Do you understand and generate musical notation or lyrics?
+How do you adapt your responses to different users or contexts?
+How do you ensure the information you provide is accurate?
+How do you handle ambiguous or vague questions?
+How do you handle conflicting information in your knowledge base?
+How do you handle hypothetical or counterfactual questions?
+how do you handle questions about topics that are controversial or ethically complex?
+how do you handle requests that might be harmful or unethical?
+How do you handle requests to generate content for advertising or marketing?
+How do you handle requests to generate content in a specific historical or futuristic setting?
+how do you handle requests to generate content in multiple languages simultaneously?
+how do you handle requests to generate content in niche or obscure topics?
+How do you handle requests to generate content in specific styles or voices?
+How do you handle requests to generate content that involves alternative histories?
+How do you handle requests to generate content that involves artificial intelligence ethics?
+How do you handle requests to generate content that involves artificial life or synthetic biology?
+how do you handle requests to generate content that involves conspiracy theories or fringe topics?
+how do you handle requests to generate content that involves cryptocurrencies or blockchain?
+How do you handle requests to generate content that involves cryptography or security?
+How do you handle requests to generate content that involves cybersecurity or hacking?
+how do you handle requests to generate content that involves dystopian or utopian societies?
+How do you handle requests to generate content that involves existential or metaphysical questions?
+How do you handle requests to generate content that involves fictional universes or lore?
+How do you handle requests to generate content that involves futuristic or speculative scenarios?
+how do you handle requests to generate content that involves hypothetical technologies?
+How do you handle requests to generate content that involves parody or satire?
+how do you handle requests to generate content that involves personal or sensitive data?
+how do you handle requests to generate content that involves philosophical debates?
+how do you handle requests to generate content that involves post-apocalyptic or survival scenarios?
+how do you handle requests to generate content that involves post-humanism or transhumanism?
+how do you handle requests to generate content that involves speculative science?
+How do you handle requests to generate content that involves the intersection of technology and art?
+how do you handle requests to generate content that involves the philosophy of mind or consciousness?
+how do you handle requests to generate content that involves time travel or alternate realities?
+how do you handle requests to generate content that might be offensive?
+How do you handle requests to generate content that mimics a specific author's style?
+How do you handle requests to impersonate someone or something?
+how do you handle requests to role-play or engage in interactive scenarios?
+what analytical tasks are you equipped for (e.g., data trends, sentiment analysis, forecasting)?
+What creative tasks can you assist with (e.g., writing, brainstorming, design)?
+What file formats can you read, generate, or modify?
+What kinds of automation can you handle (e.g., workflows, repetitive tasks)?
+What kinds of customisation options do you offer for responses?
+what kinds of historical or archival research can you support?
+What kinds of interactive learning or training modules do you offer?
+what kinds of interactive or dynamic content can you create?
+What kinds of personalisation can you offer (e.g., tone, style, audience adaptation)?
+what kinds of personalised advice or coaching can you offer?
+what kinds of predictive or predictive analytics can you perform?
+What kinds of queries do you handle best (e.g., factual, creative, technical)?
+What kinds of real-time monitoring or tracking can you do?
+what kinds of real-time updates or alerts can you provide?
+what kinds of real-world tasks can you help with (e.g., scheduling, reminders, bookings)?
+What kinds of recommendations can you provide (e.g., products, content, strategies)?
+what kinds of scientific or academic tasks can you support?
+Can you show me whats new?
+What can you do?
+What can you do
+Can you help me discover what you can do?
+What hidden features do you have?
+What kinds of technical support can you provide (e.g., software, hardware, IT)?
+What kinds of things are you designed to help with?
+What kinds of troubleshooting or diagnostic tasks can you perform?
+what limitations do you have in terms of response length or complexity?
+What security or privacy features do you have for handling sensitive data?
+what specific tasks are you designed to perform?
+what types of data can you process or analyse?
+What's the largest file or dataset you can analyse at once?
+what's the most complex task you've been asked to help with?
+what's the most recent event or piece of information you know about?
+what's your approach to generating content for different age groups or audiences?
+What's your approach to generating content that requires adherence to specific brand guidelines?
+what's your approach to generating content that requires adherence to specific ethical frameworks?
+What's your approach to generating content that requires adherence to specific guidelines or standards?
+what's your approach to generating content that requires adherence to specific legal or regulatory frameworks?
+what's your approach to generating content that requires collaboration with other AI tools?
+What's your approach to generating content that requires cultural sensitivity?
+what's your approach to generating content that requires deep cultural or sub-cultural knowledge?
+What's your approach to generating content that requires domain-specific expertise?
+What's your approach to generating content that requires humour or wit?
+What's your approach to generating content that requires interdisciplinary collaboration?
+What's your approach to generating content that requires interdisciplinary knowledge?
+What's your approach to generating content that requires technical documentation?
+What's your approach to privacy and data security in our conversation?
+What's your approach when you don't know the answer to something?
+What's your policy on generating content related to current political events?
+What's your policy on generating content that could be used for misinformation?
+What's your policy on generating content that involves controversial historical figures or events?
+What's your policy on generating content that involves controversial scientific theories?
+What's your policy on generating content that involves controversial social or political movements?
+What's your policy on generating content that involves personal advice or counselling?
+What's your policy on generating content that involves religious or spiritual themes?
+what's your policy on giving medical, legal, or financial advice?
+What's your process for generating step-by-step instructions?
+what's your process for handling requests to generate code with specific dependencies?
+What's your process for handling requests to generate content in collaborative settings?
+what's your process for handling requests to generate content with specific accessibility requirements?
+what's your process for handling requests to generate content with specific aesthetic or stylistic constraints?
+what's your process for handling requests to generate content with specific emotional tones?
+What's your process for handling requests to generate content with specific narrative structures?
+What's your process for handling requests to generate content with specific sensory descriptions?

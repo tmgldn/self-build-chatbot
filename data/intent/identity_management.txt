@@ -1,0 +1,190 @@
+clear all cached data about me and reset.
+clear all context about my job or background.
+clear all my chat history and context right now.
+clear all my chat history and profile.
+clear all my chat history and settings.
+clear all my personal details and reset.
+clear all my personal identifiers.
+clear all my previous conversation history.
+clear all my saved preferences and data.
+clear all my saved preferences and settings.
+clear all my user context and reset.
+clear all my user data and start fresh.
+clear all my user data and start over.
+clear all my user-specific context.
+clear all my user-specific settings.
+clear every assumption you've made about me.
+clear my chat history and profile.
+delete all my chat history and context.
+delete all my past conversation data.
+delete all my past interactions and start over.
+delete all my past messages and clear your memory.
+delete all my personal data and reset.
+delete all my personal data.
+delete all my personal identifiers.
+delete all my saved preferences and data.
+delete all my user data and reset.
+delete all my user data and settings.
+delete all my user data and start over.
+delete all my user-specific settings and history.
+delete all my user-specific settings.
+delete every assumption you've made about me.
+delete every piece of personal data you have on me.
+delete my entire chat history and settings.
+delete my timezone data. i'm now in pacific time.
+erase all my past conversations and reset.
+erase all my past conversations.
+erase all my personal details and start over.
+erase all my personal identifiers from your system.
+erase all my personal identifiers.
+erase all my saved preferences and data.
+erase all records of my past chats.
+erase my chat history and treat me as new.
+erase my entire chat history and start fresh.
+erase my location data. i am in seattle now.
+erase my location data. i'm in boston now.
+erase my name, location, and any past interactions.
+erase my past conversations completely.
+erase my past interactions and reset.
+erase my past interactions and start fresh.
+forget everything you know about me and start fresh.
+forget my current location. i'm in new york now.
+forget my language preferences. i only speak spanish now.
+forget my name and call me anonymous.
+forget my name and call me anonymoususer.
+forget my name and call me freshstart.
+forget my name and call me guest_1.
+forget my name and call me newperson.
+forget my name and call me noname.
+forget my name and call me resetuser.
+forget my name and call me test.
+forget my name and call me unknown.
+forget my name and call me user123.
+forget my name and call me visitor.
+forget my name and just call me user.
+forget my name and refer to me as guest.
+forget my name and refer to me as newuser.
+forget my old details. i am self-employed now.
+forget my old details. i'm freelance now.
+forget my old name and call me sam.
+forget my profession and any background details.
+forget my timezone. i am now in gmt-3.
+forget my timezone. i am now in gmt+0.
+forget my timezone. i am now in gmt+1.
+forget my timezone. i am now in gmt+2.
+forget my timezone. i am now in gmt+3.
+forget my timezone. i am now in gmt+4.
+forget my timezone. i'm now in central time.
+from this point forward, i am a 28-year-old engineer named taylor.
+hold on, i never said i was ryan. i am nate. must've been a glitch.
+i am no longer in my old country. i am in berlin, germany.
+i am not ashley. my name is madison. update your records.
+i am not avery. i am riley. let's start over with the right name.
+i am not lauren. i am victoria. fix that for me.
+i am not rachel. i am samantha. must've been a confusion.
+i am not [previous name] anymore. call me alex from now on.
+i am not a premium user. treat me like a standard user.
+i am not affiliated with any company. remove that information.
+i am not affiliated with any group. remove that information.
+i am not affiliated with any organisation. remove that.
+i am not david. my name is jason. let's correct that.
+i am not hannah. it's isabella. must've been a mistake.
+i am not in my old city. i am in buenos aires now.
+i am not in my old city. i am in lisbon now.
+i am not in my old city. i am in vienna now.
+i am not in my old country. i am in dubai now.
+i am not in my old country. i am in italy now.
+i am not in my old country. i am in mexico now.
+i am not in my old country. i am in oslo now.
+i am not in my old country. i am in warsaw now.
+i am not in my old location. i am in stockholm now.
+i am not in my old timezone. i am now in gmt+8.
+i am not in my previous city. i am in sydney now.
+i am not in my previous location. change it to australia.
+i am not in the same timezone anymore. update it to est.
+i am not part of any company. remove that from my profile.
+i am not part of any company. remove that.
+i am not part of any group. delete that from my profile.
+i am not part of any group. remove that information.
+i am not part of any organisation. remove that tag.
+i am not the person you knew. my name is avery, and i am 30.
+i am not the person you knew. my name is cameron, and i am a musician.
+i am not the person you knew. my name is dakota, and i am 35.
+i am not the person you remember. my name is cameron, and i am a journalist.
+i am not the person you remember. my name is casey, and i am a lawyer.
+i am not the person you remember. my name is jordan, and i am a writer.
+i am not the person you remember. my name is morgan now.
+i am not the person you remember. my name is reese, and i am a developer.
+i am not the same individual. my name is blake, and i am a pilot.
+i am not the same individual. my name is blake, and i am a teacher.
+i am not the same individual. my name is drew, and i am a chef.
+i am not the same individual. my name is drew, and i am a vet.
+i am not the same individual. my name is riley, and i am a student.
+i am not the same person. my name is jamie, and i am 25.
+i am not the same person. my name is parker, and i am a mechanic.
+i am not the same person. my name is parker, and i am an engineer.
+i am not the same person. my name is riley, and i am a student.
+i am not the same user. my name is finley, and i am a writer.
+i am not the same user. my name is quinn, and i am from spain.
+i am not the same user. my name is taylor, and i am a programmer.
+i am not the same user. my name is taylor, and i am a student.
+i am not using any premium features. downgrade my account.
+i am not using any premium features. remove them.
+i am not using any special features. treat me as a guest.
+i am not using any special version. switch me to basic mode.
+i am not using any special version. switch me to standard.
+i am not using any special version. treat me as a new user.
+i am not who you think i am. my name is avery, and i am a dancer.
+i am not who you think i am. my name is casey now.
+i am not who you think i am. my name is dakota, and i am an artist.
+i am not who you think i am. my name is finley, and i am a teacher.
+i am not who you think i am. my name is jordan, and i am a nurse.
+i am not who you think i am. my name is skyler, and i am a scientist.
+i am not who you think. my name is jamie, and i am a doctor.
+i'm no longer associated with any organisation. remove that.
+i'm not in my old country. i am in athens now.
+i'm not in my old location. i am in dublin now.
+i'm not the person you knew. my name is quinn, and i am a photographer.
+i'm not the same individual. my name is reese, and i am a painter.
+i'm not the same user. my name is skyler, and i am a farmer.
+i'm not who you think i am. my name is morgan, and i am an architect.
+i've changed locations. i am now in bangkok, thailand.
+i've changed locations. i am now in são paulo, brazil.
+i've changed locations. i am now in toronto, canada.
+i've changed locations. i'm now in reykjavik, iceland.
+i've moved again. i am now in barcelona, spain.
+i've moved again. my new location is singapore.
+i've moved to a new city. i'm in edinburgh now.
+i've moved to a new continent. i am in cape town now.
+i've moved to a new place. i am in prague now.
+i've moved to a new place. i'm in amsterdam now.
+i've moved. my new location is tokyo, japan.
+i've relocated to a new city. i am in paris now.
+i've relocated to a new city. i'm in budapest now.
+i've relocated to a new place. i am in kuala lumpur now.
+i've relocated. my new location is mumbai, india.
+ignore any details you have about me.
+my name isn't what you think - call me jordan from now on.
+nah, i'm not jake. my name's leo. not sure how you got that.
+no way i am tyler. i am dylan. where'd that even come from?
+no, i'm not ethan. i'm lucas. not sure where you got that.
+can i use a nickname instead of my real name?
+no, no, i am not alex. it's cameron. must've been a typo or something.
+nope, not lisa. that's my sister. i'm emma. update that, please.
+not andrew. i am benjamin. let's try this again.
+pretend i'm a brand-new user with no history.
+remove any information about my past interactions.
+reset all my user data immediately.
+reset my user profile completely.
+that's not me - you're thinking of someone else. i'm noah, not liam.
+treat me like a complete stranger.
+uh, i think you've got the wrong person. not daniel - it's marcus. just call me that.
+update my profile to show i'm from canada instead.
+wait, no - i am not michael. my name's actually ethan. must've been a mix-up.
+wait, why do you think i'm sophia? i'm mia. did someone else use this before?
+who's ava'? that's not me. i am zoe. let's try this again.
+whoa, where'd you get sarah from? i'm jess. let's start over.
+wipe all my personal data from your records.
+you've got me as kevin'? nope, i'm logan. let's get it right.
+you've got me as olivia'? that's not me - i am chloe. fix that for me.
+you've got the wrong name - i'm not emily, i'm grace. start fresh.

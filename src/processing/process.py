@@ -9,6 +9,8 @@ name_prefixes = [
     "i'm ",
     "i am ",
     " as ",
+    " name to ",
+    " it to",
 ]
 
 

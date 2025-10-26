@@ -11,3 +11,9 @@ assuming in venv if necessary:
 ## Run
 
 `python -m src.main.start`
+
+<!--
+```ts
+"small_talk" | "discoverability" | "identity_management" | "question_answering";
+```
+-->
