@@ -15,20 +15,26 @@ IMPORTANT!!!
 - only use NLP taught in lectures/labs
 
 - Chatbot in Python
-
   - Core NLP architecture
-    - (60-70) Good writing with a few mistakes or typos, or structural issues. There might be misuse of jargon or citations.
-    - (70-80) Excellent writing, few, or no typos/mistakes. Well-presented and structured paper, using scientific jargon correctly, using citations correctly.
-    - (80+) Writing quality is comparable to a peer-reviewed research paper. Figures look professional. There are no or close to no errors/typos. The jargon used is professional and carefully selected.
+    - (60-70) Good writing with a few mistakes or typos, or structural issues. There might be misuse
+      of jargon or citations.
+    - (70-80) Excellent writing, few, or no typos/mistakes. Well-presented and structured paper,
+      using scientific jargon correctly, using citations correctly.
+    - (80+) Writing quality is comparable to a peer-reviewed research paper. Figures look
+      professional. There are no or close to no errors/typos. The jargon used is professional and
+      carefully selected.
   - Conversational design
-    - (60-70) Conversational principles have all been implemented well, but could be improved by being done in more depth (e.g., covering edge cases better) and/or breadth (covering all principles equally well).
-    - (70-80) Conversational principles have all been implemented very well, in both depth (they are implemented with more than a toy example) and breadth (all of them are implemented).
-    - (80+) Conversational principles have all been implemented very well, and some in a creative or comprehensive way.
+    - (60-70) Conversational principles have all been implemented well, but could be improved by
+      being done in more depth (e.g., covering edge cases better) and/or breadth (covering all
+      principles equally well).
+    - (70-80) Conversational principles have all been implemented very well, in both depth (they are
+      implemented with more than a toy example) and breadth (all of them are implemented).
+    - (80+) Conversational principles have all been implemented very well, and some in a creative or
+      comprehensive way.
 
 - include architectural features about processing text in lectures and labs
 - follow conversational design principles as covered in lectures for good chatbot UX
 - main functionality is to support user to make a transaction, e.g.:
-
   - Calendar management
   - Playlist management
   - My idea (help a user split a merged pdf into individual files)
@@ -108,17 +114,33 @@ PDF Report (2.7-3k words incl tables/figures, excl citations)
 - cite sources where appropriate
 - Report
   - Description of the architecture and conversational design
-    - (60-70) Both architecture and conv. design are well described, but there may be some improvement of the description of functionality, implementation, or justification. The features which are implemented are sensible and well justified, and the justifications are grounded in an adequate understanding of the context of the conversational AI that is being built.
-    - (70-80) Both architecture and conv. design are very well described, and no improvement are needed of the description of functionality, implementation, and justification. Everything is reasonably justified and contextualised. Everything is described with sufficient depth.
-    - (80+) Very effective description of the functionality, implementation, and justification of the architecture and conversational design, written to the standard of an academic paper.
+    - (60-70) Both architecture and conv. design are well described, but there may be some
+      improvement of the description of functionality, implementation, or justification. The
+      features which are implemented are sensible and well justified, and the justifications are
+      grounded in an adequate understanding of the context of the conversational AI that is being
+      built.
+    - (70-80) Both architecture and conv. design are very well described, and no improvement are
+      needed of the description of functionality, implementation, and justification. Everything is
+      reasonably justified and contextualised. Everything is described with sufficient depth.
+    - (80+) Very effective description of the functionality, implementation, and justification of
+      the architecture and conversational design, written to the standard of an academic paper.
   - Evaluation
-    - (60-70) Both usability and performance testing are good, but there but there is room for some improvement. Appropriate figures are used to visualise the results if necessary. Results are commented on in an adequate manner, without exaggeration or excessive extrapolation.
-    - (70-80) Both usability and performance testing are very good. They could be improved with some additional polish: more depth (more detailed experiments, more detailed analysis) or more breadth (larger experiments). The results are properly discussed and contextualised to the problem that is being solved.
+    - (60-70) Both usability and performance testing are good, but there but there is room for some
+      improvement. Appropriate figures are used to visualise the results if necessary. Results are
+      commented on in an adequate manner, without exaggeration or excessive extrapolation.
+    - (70-80) Both usability and performance testing are very good. They could be improved with some
+      additional polish: more depth (more detailed experiments, more detailed analysis) or more
+      breadth (larger experiments). The results are properly discussed and contextualised to the
+      problem that is being solved.
     - (80+) Both usability and performance testing have been done to near-publishable standard.
   - Discussion
-    - (60-70) Detailed discussion (from a practical and ethics perspective) of results of the evaluation but has some room for improvements. The discussion goes into sufficient depth and is contextualised with respect to the problem being solved.
-    - (70-80) In-depth discussion (from a practical and ethics perspective) of results of the evaluation - there is no significant need for improvement.
-    - (80+) In-depth discussion of results of the evaluation and the application area and is of near-publishable quality.
+    - (60-70) Detailed discussion (from a practical and ethics perspective) of results of the
+      evaluation but has some room for improvements. The discussion goes into sufficient depth and
+      is contextualised with respect to the problem being solved.
+    - (70-80) In-depth discussion (from a practical and ethics perspective) of results of the
+      evaluation - there is no significant need for improvement.
+    - (80+) In-depth discussion of results of the evaluation and the application area and is of
+      near-publishable quality.
 - use single column ACM template for LaTeX. Effort expected in presentation.
 - structure:
   - **Introduction** – introduce your system briefly.
@@ -133,8 +155,7 @@ PDF Report (2.7-3k words incl tables/figures, excl citations)
       - describe how you implemented the Conversational Principles.
   - **Evaluation**
     - how you evaluated your project, i.e., usability, testing and performance testing.
-  - **Discussion**
-    – Reflect on the results of evaluation (and perhaps general usefulness).
+  - **Discussion** – Reflect on the results of evaluation (and perhaps general usefulness).
 - ensure each of these are thoroughly covered (as they are assessment criteria)
   - **Description of the system**
     - Software architecture
@@ -162,6 +183,9 @@ Provided as mp4 with safe codec.
   - DO NOT show the code, show it from user POV
   - Use the time efficiently, avoid rushing
 - Demo video
-  - (60-70) The video is clear and well-structured and provides a good overview of the system and the implemented design principles.
-  - (70-80) The video is very well done, provides a very good overview of the system and how it effectively implements the design principles.
-  - (80+) The video is very creative, provides a comprehensive overview of the system and how it excels at the design principles
+  - (60-70) The video is clear and well-structured and provides a good overview of the system and
+    the implemented design principles.
+  - (70-80) The video is very well done, provides a very good overview of the system and how it
+    effectively implements the design principles.
+  - (80+) The video is very creative, provides a comprehensive overview of the system and how it
+    excels at the design principles

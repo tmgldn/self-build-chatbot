@@ -1,6 +1,8 @@
 Demo to a TA or me or Jeremy or Damien during one of the labs
 
-implemented similarity-based intent matching to route the control flow of your chatbot to the correct function that handles the intent for small talk, discoverability, identity management, and question answering
+implemented similarity-based intent matching to route the control flow of your chatbot to the
+correct function that handles the intent for small talk, discoverability, identity management, and
+question answering
 
 your chatbot needs to produce a coherent response to the user for these four given intents ^
 

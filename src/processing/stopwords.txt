@@ -1,0 +1,131 @@
+
+# swaps to add
+# 't -> not
+# n't -> not
+# nor -> or
+# whom -> who
+
+# articles
+a
+an
+the
+
+# to be
+am
+'m
+is
+are
+'re
+be
+was
+were
+will
+'ll
+being
+had
+been
+
+# vague words
+about
+approximately
+approx
+around
+any
+some
+roughly
+few
+several
+near
+nearly
+by
+very
+too
+so
+such
+would
+'d
+should
+both
+to
+
+# words that only have meaning with deep context
+this
+that
+above
+after
+again
+against
+here
+there
+now
+then
+these
+those
+he
+she
+they
+'ve
+my
+your
+yours
+his
+our
+ours
+their
+theirs
+until
+til
+we
+us
+for
+during
+her
+hers
+herself
+him
+himself
+myself
+themself
+themselves
+yourself
+yourselves
+it
+itself
+'s
+
+# empty verb do
+do
+did
+doing
+does
+done
+
+# empty verb use
+use
+used
+using
+usage
+utilise
+utilised
+utilising
+utilize
+utilized
+utilizing
+leverage
+leveraged
+leveraging
+exploit
+exploited
+exploiting
+
+# auxiliary verbs
+can
+could
+do
+did
+have
+had
+shall
+should
+
+# no conjuctions, as they will be used to split sentences

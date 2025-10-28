@@ -10,8 +10,8 @@ nltk.download('gutenberg')
 print(nltk.corpus.gutenberg.fileids())
 ```
 
-NLTK exposes more of underlying complexity, so better tool for learning.
-SpaCy for "industrial-strength NLP," but hides much of this complexity.
+NLTK exposes more of underlying complexity, so better tool for learning. SpaCy for
+"industrial-strength NLP," but hides much of this complexity.
 
 ## Download file
 
@@ -142,8 +142,8 @@ for token in word_tokenize(sentence):
     print(lemmatiser.lemmatize(token))
 ```
 
-Lemmatisation assumes all words are nouns so has issues with verbs.
-Can provide the part-of-speech tag to help with this.
+Lemmatisation assumes all words are nouns so has issues with verbs. Can provide the part-of-speech
+tag to help with this.
 
 ```python
 from nltk.stem.wordnet import WordNetLemmatizer
@@ -247,7 +247,8 @@ Simplistic representation of documents as multi-sets of ngrams (unigrams, bigram
 
 e.g.
 
-> You will rejoice to hear that no disaster has accompanied the commencement of an enterprise which you have regarded with such evil forebodings.
+> You will rejoice to hear that no disaster has accompanied the commencement of an enterprise which
+> you have regarded with such evil forebodings.
 
 would become (assuming stemming/stopword removal)
 
@@ -264,7 +265,8 @@ would become (assuming stemming/stopword removal)
 | evil           | 1         |
 | forebod        | 1         |
 
-> Six years have passed since I resolved on my present undertaking. I can, even now, remember the hour from which I dedicated myself to this great enterprise.
+> Six years have passed since I resolved on my present undertaking. I can, even now, remember the
+> hour from which I dedicated myself to this great enterprise.
 
 | Token     | Passage 1 | Passage 2 |
 | --------- | --------- | --------- |
@@ -294,11 +296,13 @@ would become (assuming stemming/stopword removal)
 
 Table above is a **Term-Document** (or Document-Term if inv orientated) matrix.
 
-The bag-of-words model is extremely powerful and standard (excl deep learning methods) way of analysing text documents.
+The bag-of-words model is extremely powerful and standard (excl deep learning methods) way of
+analysing text documents.
 
 When encoding different lengths has problems though (for comparison).
 
-The most common term weighting methods are binary weighting, logarithmic weighting, and tf-idf weighting.
+The most common term weighting methods are binary weighting, logarithmic weighting, and tf-idf
+weighting.
 
 ## Binary weighting
 
@@ -310,7 +314,8 @@ Alternative that does helpfully factor in repetition somewhat.
 
 ## TF-IDF
 
-For TF-IDF weighting, each term is weighted using its log frequency multiplied by the inverse document frequency of that term.
+For TF-IDF weighting, each term is weighted using its log frequency multiplied by the inverse
+document frequency of that term.
 
 So a term that is present in almost every single document will have a low weight.
 
@@ -353,13 +358,20 @@ print(X_train_counts.shape)
 
 The `CountVectorizer` can be instantiated with parameters to modify the vocabulary:
 
-- `max_df`: maximum document frequency. Words which appear in more than `max_df` documents will not be considered. You can also provide a floating-point number between 0 and 1, in which case it will filter based on percentage rather than raw number.
-- `min_df`: minimum document frequency. Words which appear in fewer than `min_df` documents will not be considered. Similarly to `max_df`, you can provide a float between 0 and 1 to filter by percentage.
-- `max_features`: the maximum number of terms in the vocabulary (cutting down the words with the lowest frequency).
+- `max_df`: maximum document frequency. Words which appear in more than `max_df` documents will not
+  be considered. You can also provide a floating-point number between 0 and 1, in which case it will
+  filter based on percentage rather than raw number.
+- `min_df`: minimum document frequency. Words which appear in fewer than `min_df` documents will not
+  be considered. Similarly to `max_df`, you can provide a float between 0 and 1 to filter by
+  percentage.
+- `max_features`: the maximum number of terms in the vocabulary (cutting down the words with the
+  lowest frequency).
 - `vocabulary`: if you want to pre-specify the vocabulary you want to use.
-- `binary`: can be `True` or `False`, and determines whether it will count the frequency of terms or treat them as binary feature (1 if the term is in the document, 0 otherwise).
+- `binary`: can be `True` or `False`, and determines whether it will count the frequency of terms or
+  treat them as binary feature (1 if the term is in the document, 0 otherwise).
 
-e.g. to remove top 10% of documents in terms of document frequency + all terms present in fewer than 5 documents:
+e.g. to remove top 10% of documents in terms of document frequency + all terms present in fewer than
+5 documents:
 
 ```python
 count_vect = CountVectorizer(stop_words=stopwords.words('english'), min_df=5, max_df=0.9)
@@ -371,9 +383,12 @@ e.g. if you wanted to only keep the 1,000 most common unigrams:
 count_vect = CountVectorizer(stop_words=stopwords.words('english'), max_features=1000)
 ```
 
-The `ngram_range` parameter lets you change the tokenisation in order to analyse combinations of ngrams. A range of `(1, 1)` would be unigrams only, while a range of `(2, 2)` would be bigrams only.
+The `ngram_range` parameter lets you change the tokenisation in order to analyse combinations of
+ngrams. A range of `(1, 1)` would be unigrams only, while a range of `(2, 2)` would be bigrams only.
 
-A range of `(1, 2)` would be both unigrams and bigrams. Keep in mind that higher-degree ngrams are computationally more expensive to compute and store and will make the size of your vocabulary explode. For example, the following command would yield a vocabulary of size 737,043:
+A range of `(1, 2)` would be both unigrams and bigrams. Keep in mind that higher-degree ngrams are
+computationally more expensive to compute and store and will make the size of your vocabulary
+explode. For example, the following command would yield a vocabulary of size 737,043:
 
 ```python
 count_vect = CountVectorizer(stop_words=stopwords.words('english'), ngram_range=(1, 4))
@@ -383,8 +398,11 @@ count_vect = CountVectorizer(stop_words=stopwords.words('english'), ngram_range=
 
 `TfidfTransformer` applies transformations on simple counts of `CountVectorizer`.
 
-- `use_idf`: can be `True` or `False`, and specifies whether the term weights will be transformed using their IDF weight
-- `smooth_idf`: can be `True` or `False`, and specifies whether the IDF weights will be smoothed according to the following formula, which results in an IDF which is not as punitive as the standard formula
+- `use_idf`: can be `True` or `False`, and specifies whether the term weights will be transformed
+  using their IDF weight
+- `smooth_idf`: can be `True` or `False`, and specifies whether the IDF weights will be smoothed
+  according to the following formula, which results in an IDF which is not as punitive as the
+  standard formula
 - `sublinear_tf`: can be `True` or `False`, and specifies whether the term frequency is log-scaled
 
 ```python
@@ -412,9 +430,13 @@ At training time, both are equivalent. Now when testing the classifiers we will 
 `CountVectorizer` byo-stemmer, additional argument: `analyzer`.
 
 - `analyzer='word'`: is the default option, and means the features will be word n-grams.
-- `analyzer='char'`: means that the features will be character n-grams. For example, "two cats" in character bigrams would be `['tw', 'wo', 'o_', '_c', 'ca', 'at', 'ts']`.
-- `analyzer='char_wb'`: means that the features will be character n-grams respecting word boundaries. For example, "two cats" in character bigrams would be `['tw', 'wo', 'ca', 'at', 'ts']`.
-- Any callable function: giving it a callable function will make it use it to extract a sequence of features from the input.
+- `analyzer='char'`: means that the features will be character n-grams. For example, "two cats" in
+  character bigrams would be `['tw', 'wo', 'o_', '_c', 'ca', 'at', 'ts']`.
+- `analyzer='char_wb'`: means that the features will be character n-grams respecting word
+  boundaries. For example, "two cats" in character bigrams would be
+  `['tw', 'wo', 'ca', 'at', 'ts']`.
+- Any callable function: giving it a callable function will make it use it to extract a sequence of
+  features from the input.
 
 e.g.
 
@@ -461,7 +483,8 @@ This structure is more efficient, especially for large corpora.
 
 - **Efficiency:** Only non-zero entries are stored, saving memory and computational power.
 - **Vocabulary:** Acts as a fast-lookup mechanism for terms.
-- **Postings Lists:** For each term, a list of documents containing that term is stored, often enriched with:
+- **Postings Lists:** For each term, a list of documents containing that term is stored, often
+  enriched with:
   - **Term Frequency:** Number of times the term appears in a document.
   - **Positional Information:** Word indices where the term appears in the document.
 
@@ -570,7 +593,8 @@ for file in os.listdir(document_path):
 
 ## Human Assessment of Relevance
 
-Relevance is typically judged by humans, either as binary (relevant/irrelevant) or graded (e.g., 0 to 2).
+Relevance is typically judged by humans, either as binary (relevant/irrelevant) or graded (e.g., 0
+to 2).
 
 At which point we can measure
 
@@ -592,25 +616,36 @@ Prev methods disregard word order and context.
 
 So they cannot understand the meaning of a text.
 
-Modern deep learning models, esp. Transformer architecture like BERT, were developed to overcome this challenge.
+Modern deep learning models, esp. Transformer architecture like BERT, were developed to overcome
+this challenge.
 
 ## Contextual vectors of representation
 
-BERT (Bidirectional Encoder Representations from Transformers) processes text different from classical Bag-of-Words methods. Instead of looking at words in isolation, it reads entire sequence in sentence/document at once.
+BERT (Bidirectional Encoder Representations from Transformers) processes text different from
+classical Bag-of-Words methods. Instead of looking at words in isolation, it reads entire sequence
+in sentence/document at once.
 
 Can generate unique representation for word based on words before/after it.
 
-e.g. BERT generates different vectors for word _"bank"_ in the phrases _"the river bank"_ and _"the savings bank"_.
+e.g. BERT generates different vectors for word _"bank"_ in the phrases _"the river bank"_ and _"the
+savings bank"_.
 
 Output of BERT model is dense vector (aka an embedding) of fixed size (typically 768 dims).
 
-This represents the meaning of the input text in high-dimensional semantic space.
-A TF-IDF vector instead is sparse and has dimension equal to entire vocab size (often in tens of thousands). Each dimension in BERT contributes to representation of meaning.
+This represents the meaning of the input text in high-dimensional semantic space. A TF-IDF vector
+instead is sparse and has dimension equal to entire vocab size (often in tens of thousands). Each
+dimension in BERT contributes to representation of meaning.
 
-The process of using BERT for similarity search is similar to for TF-IDF, with key difference being method of vector representation. The workflow is generally split into two stages:
+The process of using BERT for similarity search is similar to for TF-IDF, with key difference being
+method of vector representation. The workflow is generally split into two stages:
 
-1. **Offline indexing**: This is a one-time, computationally intensive process. Each document in the entire corpus is passed through a pre-trained BERT model to generate its corresponding dense vector embedding. These embeddings are then stored in a database or matrix, indexed by their document ID.
-2. **Online searching**: When a user provides a query, the same pre-trained BERT model is used to convert the query text into its vector embedding. This query vector is then compared against all the pre-computed document vectors using cosine similarity:
+1. **Offline indexing**: This is a one-time, computationally intensive process. Each document in the
+   entire corpus is passed through a pre-trained BERT model to generate its corresponding dense
+   vector embedding. These embeddings are then stored in a database or matrix, indexed by their
+   document ID.
+2. **Online searching**: When a user provides a query, the same pre-trained BERT model is used to
+   convert the query text into its vector embedding. This query vector is then compared against all
+   the pre-computed document vectors using cosine similarity:
 
    similarity(q, d) = (q · d) / (||q|| \* ||d||)
 
@@ -658,7 +693,11 @@ for doc, score in ranked_results:
     print(f"Score: {score:.4f}\tDocument: {doc}")
 ```
 
-The primary advantage is its ability to perform semantic understanding. Since similarity is calculated based on meaning (for some convenient definition of meaning) rather than keyword overlap, a query like _"How tall is the clock tower in London?"_ could successfully match a document that contains the sentence _"Big Ben stands at a height of 96 metres"_, even though they share no keywords.
+The primary advantage is its ability to perform semantic understanding. Since similarity is
+calculated based on meaning (for some convenient definition of meaning) rather than keyword overlap,
+a query like _"How tall is the clock tower in London?"_ could successfully match a document that
+contains the sentence _"Big Ben stands at a height of 96 metres"_, even though they share no
+keywords.
 
 However:
 
@@ -671,7 +710,9 @@ However:
 
 ## Model Building
 
-The first step is to build a bag-of-words representation using `CountVectorizer` and `TfidfTransformer` on the training data (`X_train`), which is obtained by splitting the dataset into training and test sets.
+The first step is to build a bag-of-words representation using `CountVectorizer` and
+`TfidfTransformer` on the training data (`X_train`), which is obtained by splitting the dataset into
+training and test sets.
 
 ```python
 import os
@@ -708,10 +749,14 @@ X_train_tf = tfidf_transformer.transform(X_train_counts)
 classifier = LogisticRegression(random_state=0).fit(X_train_tf, y_train)
 ```
 
-- ^ [Logistic Regression](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression)
-- `MLPClassifier` [Neural Networks](https://scikit-learn.org/stable/modules/neural_networks_supervised.html)
-- `KNeighborsClassifier` [Nearest Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-classification)
-- `SVC` [Support Vector Classifier](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC)
+- ^
+  [Logistic Regression](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression)
+- `MLPClassifier`
+  [Neural Networks](https://scikit-learn.org/stable/modules/neural_networks_supervised.html)
+- `KNeighborsClassifier`
+  [Nearest Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbors-classification)
+- `SVC`
+  [Support Vector Classifier](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC)
 
 | Model                       | Strengths                                                | Weaknesses                                                   |
 | --------------------------- | -------------------------------------------------------- | ------------------------------------------------------------ |
@@ -742,8 +787,8 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 ## K-Fold Cross-Validation
 
-K-fold cross-validation provides robust estimate of model performance
-by iterating over many non-overlapping splits.
+K-fold cross-validation provides robust estimate of model performance by iterating over many
+non-overlapping splits.
 
 ```python
 import numpy as np
@@ -787,7 +832,8 @@ Use when:
 
 - You want to tune your model (e.g., pick the best settings).
 - You have enough data to split it up.
-- You care about avoiding overfitting (when your model memorizes the training data instead of learning from it).
+- You care about avoiding overfitting (when your model memorizes the training data instead of
+  learning from it).
 
 ## Bootstrapping
 
@@ -842,12 +888,14 @@ Use when:
 ## Useful Links
 
 - [Scikit-Learn Supervised Learning](https://scikit-learn.org/stable/supervised_learning.html)
-- [Skorch (Deep Learning Wrapper)](https://github.com/skorch-dev/skorch) PyTorch (neural net training framework) wrapper for scikit-learn
+- [Skorch (Deep Learning Wrapper)](https://github.com/skorch-dev/skorch) PyTorch (neural net
+  training framework) wrapper for scikit-learn
 - [NLP Datasets](https://github.com/niderhoff/nlp-datasets)
 
 ## Performance metrics
 
-Evaluate performance on unobserved data: our test set and its labels. We use the `accuracy_score` and `f1_score` methods from `sklearn.metrics` to measure the model's performance.
+Evaluate performance on unobserved data: our test set and its labels. We use the `accuracy_score`
+and `f1_score` methods from `sklearn.metrics` to measure the model's performance.
 
 ```python
 import os
@@ -895,10 +943,13 @@ print(f1_score(y_test, predicted, pos_label='positive'))
 
 Key Observations:
 
-1. We use `transform` (not `fit_transform`) on `X_new_counts` because we fit the TF-IDF scores on the training data. We only need to transform the new data using the same weights.
-2. The results are stored in the `predicted` variable, allowing us to compute multiple quality metrics.
+1. We use `transform` (not `fit_transform`) on `X_new_counts` because we fit the TF-IDF scores on
+   the training data. We only need to transform the new data using the same weights.
+2. The results are stored in the `predicted` variable, allowing us to compute multiple quality
+   metrics.
 
-We print three metrics: **confusion matrix**, **accuracy**, and **F1-score**. These tools help evaluate the classifier's performance.
+We print three metrics: **confusion matrix**, **accuracy**, and **F1-score**. These tools help
+evaluate the classifier's performance.
 
 ## Confusion Matrix
 
@@ -921,7 +972,8 @@ Accuracy is defined as:
 Accuracy = (TP + TN) / P
 
 - Directly answers: How often is the model correct?
-- But sensitive to class imbalance: classifier predicting majority class will have high accuracy but not v useful
+- But sensitive to class imbalance: classifier predicting majority class will have high accuracy but
+  not v useful
 
 ## F1-Score
 
@@ -992,22 +1044,30 @@ print(classifier.predict(processed_newdata))
 
 - **Data Hunger:** Models with fewer assumptions require more data.
 - **Bootstrap a Dataset:** Use data augmentation (e.g., synonym replacement, sentence repetition).
-- **Class Imbalance:** Address imbalance with subsampling, oversampling (SMOTE), or cost-sensitive learning.
+- **Class Imbalance:** Address imbalance with subsampling, oversampling (SMOTE), or cost-sensitive
+  learning.
 - **Modularise:** Use classifiers as building blocks for complex systems (e.g., chatbots).
 - **Debugging:** Treat NLP systems as black boxes. Test with edge cases and validate assumptions.
-- Ask assistant about useful datasets, e.g. "Liar, Liar Pants on Fire" (fake news) and "GoEmotions" (emotion classification).
+- Ask assistant about useful datasets, e.g. "Liar, Liar Pants on Fire" (fake news) and "GoEmotions"
+  (emotion classification).
 
 # Natural Language Generation
 
-Essential steps of a template-based NLG system: content determination, document structuring, aggregation, lexical choice, referring expression generation, and realisation.
+Essential steps of a template-based NLG system: content determination, document structuring,
+aggregation, lexical choice, referring expression generation, and realisation.
 
 ## Content Determination
 
-What do we put in the text? If we want to talk about the weather, do we put every piece of weather-related information in it? Obviously not; some selection is required depending on the communicative goal. We provide a few ways you could implement a content determination system, with some toy examples in Python.
+What do we put in the text? If we want to talk about the weather, do we put every piece of
+weather-related information in it? Obviously not; some selection is required depending on the
+communicative goal. We provide a few ways you could implement a content determination system, with
+some toy examples in Python.
 
 ### Rule and Heuristics-Based Approaches
 
-For these approaches, we set explicit rules and heuristics to decide which pieces of data or facts should be included. This method often relies on if-then-else conditions that are predefined based on the application's requirements.
+For these approaches, we set explicit rules and heuristics to decide which pieces of data or facts
+should be included. This method often relies on if-then-else conditions that are predefined based on
+the application's requirements.
 
 ```python
 def rule_based_description(car):
@@ -1023,7 +1083,8 @@ print(rule_based_description(car_data))
 # Output: This car is designed for speed and performance.
 ```
 
-We can also apply heuristic rules derived from domain expertise to make slightly more complex decisions.
+We can also apply heuristic rules derived from domain expertise to make slightly more complex
+decisions.
 
 ```python
 def heuristic_description(car):
@@ -1041,7 +1102,9 @@ print(heuristic_description(car_data))
 
 ### Data-Driven Methods
 
-Using statistical or machine learning models that have been trained on large datasets to learn the significance of the pieces of content. These models can prioritise and select content based on patterns in the training data.
+Using statistical or machine learning models that have been trained on large datasets to learn the
+significance of the pieces of content. These models can prioritise and select content based on
+patterns in the training data.
 
 ```python
 from sklearn.dummy import DummyClassifier
@@ -1093,7 +1156,8 @@ print(user_pref_description(car_data, user_preferences))
 
 ### Ontologies
 
-Ontologies are structured frameworks that represent knowledge about a specific domain, categorising entities, and defining relationships between them.
+Ontologies are structured frameworks that represent knowledge about a specific domain, categorising
+entities, and defining relationships between them.
 
 ```python
 car_ontology = {
@@ -1115,7 +1179,8 @@ print(ontology_description(car_data, car_ontology))
 
 ### Query-Driven Determination
 
-When the NLG system is tied to a query system, content determination can be directly influenced by the user's query.
+When the NLG system is tied to a query system, content determination can be directly influenced by
+the user's query.
 
 ```python
 user_query = "red powerful cars"
@@ -1267,7 +1332,8 @@ print(graph_based_structure(city_info, graph_structure))
 
 ## Aggregation
 
-Aggregation involves combining separate pieces of information into coherent, grammatically sensible, and often more concise sentences.
+Aggregation involves combining separate pieces of information into coherent, grammatically sensible,
+and often more concise sentences.
 
 ### Syntactic Aggregation
 
@@ -1451,7 +1517,8 @@ for s in output_sentences:
 
 ## Lexical Choice
 
-During the lexical choice step, appropriate words or phrases are chosen to convey a specific meaning, sentiment, style, or tone.
+During the lexical choice step, appropriate words or phrases are chosen to convey a specific
+meaning, sentiment, style, or tone.
 
 ### Rule-Based Methods
 
@@ -1540,7 +1607,8 @@ print(feedback_choice("food"))
 
 ## Referring Expression Generation
 
-Referring Expression Generation (REG) is a subtask of NLG focused on determining how to refer to entities in a way that they can be unambiguously recognised.
+Referring Expression Generation (REG) is a subtask of NLG focused on determining how to refer to
+entities in a way that they can be unambiguously recognised.
 
 ```python
 def generate_referring_expression(target_entity, context):
@@ -1593,7 +1661,9 @@ print(sentence)
 
 ## Realisation
 
-The realisation stage is the final step in the NLG process, where structured intermediate representations are transformed into coherent, grammatically correct, and fluent natural language text.
+The realisation stage is the final step in the NLG process, where structured intermediate
+representations are transformed into coherent, grammatically correct, and fluent natural language
+text.
 
 ```python
 developers = [
@@ -1728,15 +1798,21 @@ for dev in developers:
 
 # Natural Language Generation
 
-Essential steps of a template-based NLG system: content determination, document structuring, aggregation, lexical choice, referring expression generation, and realisation.
+Essential steps of a template-based NLG system: content determination, document structuring,
+aggregation, lexical choice, referring expression generation, and realisation.
 
 ## Content Determination
 
-What do we put in the text? If we want to talk about the weather, do we put every piece of weather-related information in it? Obviously not; some selection is required depending on the communicative goal. We provide a few ways you could implement a content determination system, with some toy examples in Python.
+What do we put in the text? If we want to talk about the weather, do we put every piece of
+weather-related information in it? Obviously not; some selection is required depending on the
+communicative goal. We provide a few ways you could implement a content determination system, with
+some toy examples in Python.
 
 ### Rule and Heuristics-Based Approaches
 
-For these approaches, we set explicit rules and heuristics to decide which pieces of data or facts should be included. This method often relies on if-then-else conditions that are predefined based on the application's requirements.
+For these approaches, we set explicit rules and heuristics to decide which pieces of data or facts
+should be included. This method often relies on if-then-else conditions that are predefined based on
+the application's requirements.
 
 ```python
 def rule_based_description(car):
@@ -1752,7 +1828,8 @@ print(rule_based_description(car_data))
 # Output: This car is designed for speed and performance.
 ```
 
-We can also apply heuristic rules derived from domain expertise to make slightly more complex decisions.
+We can also apply heuristic rules derived from domain expertise to make slightly more complex
+decisions.
 
 ```python
 def heuristic_description(car):
@@ -1770,7 +1847,9 @@ print(heuristic_description(car_data))
 
 ### Data-Driven Methods
 
-Using statistical or machine learning models that have been trained on large datasets to learn the significance of the pieces of content. These models can prioritise and select content based on patterns in the training data.
+Using statistical or machine learning models that have been trained on large datasets to learn the
+significance of the pieces of content. These models can prioritise and select content based on
+patterns in the training data.
 
 ```python
 from sklearn.dummy import DummyClassifier
@@ -1822,7 +1901,8 @@ print(user_pref_description(car_data, user_preferences))
 
 ### Ontologies
 
-Ontologies are structured frameworks that represent knowledge about a specific domain, categorising entities, and defining relationships between them.
+Ontologies are structured frameworks that represent knowledge about a specific domain, categorising
+entities, and defining relationships between them.
 
 ```python
 car_ontology = {
@@ -1844,7 +1924,8 @@ print(ontology_description(car_data, car_ontology))
 
 ### Query-Driven Determination
 
-When the NLG system is tied to a query system, content determination can be directly influenced by the user's query.
+When the NLG system is tied to a query system, content determination can be directly influenced by
+the user's query.
 
 ```python
 user_query = "red powerful cars"
@@ -1996,7 +2077,8 @@ print(graph_based_structure(city_info, graph_structure))
 
 ## Aggregation
 
-Aggregation involves combining separate pieces of information into coherent, grammatically sensible, and often more concise sentences.
+Aggregation involves combining separate pieces of information into coherent, grammatically sensible,
+and often more concise sentences.
 
 ### Syntactic Aggregation
 
@@ -2180,7 +2262,8 @@ for s in output_sentences:
 
 ## Lexical Choice
 
-During the lexical choice step, appropriate words or phrases are chosen to convey a specific meaning, sentiment, style, or tone.
+During the lexical choice step, appropriate words or phrases are chosen to convey a specific
+meaning, sentiment, style, or tone.
 
 ### Rule-Based Methods
 
@@ -2269,7 +2352,8 @@ print(feedback_choice("food"))
 
 ## Referring Expression Generation
 
-Referring Expression Generation (REG) is a subtask of NLG focused on determining how to refer to entities in a way that they can be unambiguously recognised.
+Referring Expression Generation (REG) is a subtask of NLG focused on determining how to refer to
+entities in a way that they can be unambiguously recognised.
 
 ```python
 def generate_referring_expression(target_entity, context):
@@ -2322,7 +2406,9 @@ print(sentence)
 
 ## Realisation
 
-The realisation stage is the final step in the NLG process, where structured intermediate representations are transformed into coherent, grammatically correct, and fluent natural language text.
+The realisation stage is the final step in the NLG process, where structured intermediate
+representations are transformed into coherent, grammatically correct, and fluent natural language
+text.
 
 ```python
 developers = [
