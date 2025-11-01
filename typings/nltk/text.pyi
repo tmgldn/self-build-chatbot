@@ -329,7 +329,7 @@ class Text:
         """
         ...
     
-    def plot(self, *args):
+    def plot(self, *args): # -> Axes:
         """
         See documentation for FreqDist.plot()
         :seealso: nltk.prob.FreqDist.plot()

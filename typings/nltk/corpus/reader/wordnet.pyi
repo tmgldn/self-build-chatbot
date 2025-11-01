@@ -25,41 +25,93 @@ POS_LIST = ...
 UNIVERSAL_TAG_TO_WN_POS = ...
 VERB_FRAME_STRINGS = ...
 SENSENUM_RE = ...
-
 class WordNetError(Exception):
     """An exception class for wordnet-related errors."""
-
     ...
+
 
 @total_ordering
 class _WordNetObject:
     """A common base class for lemmas and synsets."""
-    def hypernyms(self): ...
-    def instance_hypernyms(self): ...
-    def hyponyms(self): ...
-    def instance_hyponyms(self): ...
-    def member_holonyms(self): ...
-    def substance_holonyms(self): ...
-    def part_holonyms(self): ...
-    def member_meronyms(self): ...
-    def substance_meronyms(self): ...
-    def part_meronyms(self): ...
-    def topic_domains(self): ...
-    def in_topic_domains(self): ...
-    def region_domains(self): ...
-    def in_region_domains(self): ...
-    def usage_domains(self): ...
-    def in_usage_domains(self): ...
-    def attributes(self): ...
-    def entailments(self): ...
-    def causes(self): ...
-    def also_sees(self): ...
-    def verb_groups(self): ...
-    def similar_tos(self): ...
-    def __hash__(self) -> int: ...
-    def __eq__(self, other) -> bool: ...
-    def __ne__(self, other) -> bool: ...
-    def __lt__(self, other) -> bool: ...
+    def hypernyms(self):
+        ...
+    
+    def instance_hypernyms(self):
+        ...
+    
+    def hyponyms(self):
+        ...
+    
+    def instance_hyponyms(self):
+        ...
+    
+    def member_holonyms(self):
+        ...
+    
+    def substance_holonyms(self):
+        ...
+    
+    def part_holonyms(self):
+        ...
+    
+    def member_meronyms(self):
+        ...
+    
+    def substance_meronyms(self):
+        ...
+    
+    def part_meronyms(self):
+        ...
+    
+    def topic_domains(self):
+        ...
+    
+    def in_topic_domains(self):
+        ...
+    
+    def region_domains(self):
+        ...
+    
+    def in_region_domains(self):
+        ...
+    
+    def usage_domains(self):
+        ...
+    
+    def in_usage_domains(self):
+        ...
+    
+    def attributes(self):
+        ...
+    
+    def entailments(self):
+        ...
+    
+    def causes(self):
+        ...
+    
+    def also_sees(self):
+        ...
+    
+    def verb_groups(self):
+        ...
+    
+    def similar_tos(self):
+        ...
+    
+    def __hash__(self) -> int:
+        ...
+    
+    def __eq__(self, other) -> bool:
+        ...
+    
+    def __ne__(self, other) -> bool:
+        ...
+    
+    def __lt__(self, other) -> bool:
+        ...
+    
+
 
 class Lemma(_WordNetObject):
     """
@@ -108,43 +160,48 @@ class Lemma(_WordNetObject):
     - similar_tos
     - pertainyms
     """
-
     __slots__ = ...
-    def __init__(
-        self,
-        wordnet_corpus_reader,
-        synset,
-        name,
-        lexname_index,
-        lex_id,
-        syntactic_marker,
-    ) -> None: ...
-    def name(self):  # -> Any:
+    def __init__(self, wordnet_corpus_reader, synset, name, lexname_index, lex_id, syntactic_marker) -> None:
         ...
-    def syntactic_marker(self):  # -> Any:
+    
+    def name(self): # -> Any:
         ...
-    def synset(self):  # -> Any:
+    
+    def syntactic_marker(self): # -> Any:
         ...
-    def frame_strings(self):  # -> list[Any]:
+    
+    def synset(self): # -> Any:
         ...
-    def frame_ids(self):  # -> list[Any]:
+    
+    def frame_strings(self): # -> list[Any]:
         ...
-    def lang(self):  # -> str:
+    
+    def frame_ids(self): # -> list[Any]:
         ...
-    def key(self):  # -> None:
+    
+    def lang(self): # -> str:
         ...
-    def __repr__(self):  # -> str:
+    
+    def key(self): # -> None:
         ...
+    
+    def __repr__(self): # -> str:
+        ...
+    
     def count(self):
         """Return the frequency count for this Lemma"""
         ...
+    
+    def antonyms(self): # -> list[Any]:
+        ...
+    
+    def derivationally_related_forms(self): # -> list[Any]:
+        ...
+    
+    def pertainyms(self): # -> list[Any]:
+        ...
+    
 
-    def antonyms(self):  # -> list[Any]:
-        ...
-    def derivationally_related_forms(self):  # -> list[Any]:
-        ...
-    def pertainyms(self):  # -> list[Any]:
-        ...
 
 class Synset(_WordNetObject):
     """Create a Synset from a "<lemma>.<pos>.<number>" string where:
@@ -198,54 +255,60 @@ class Synset(_WordNetObject):
     - derivationally_related_forms
     - pertainyms
     """
-
     __slots__ = ...
-    def __init__(self, wordnet_corpus_reader) -> None: ...
-    def pos(self):  # -> None:
+    def __init__(self, wordnet_corpus_reader) -> None:
         ...
-    def offset(self):  # -> None:
+    
+    def pos(self): # -> None:
         ...
-    def name(self):  # -> None:
+    
+    def offset(self): # -> None:
         ...
-    def frame_ids(self):  # -> list[Any]:
+    
+    def name(self): # -> None:
         ...
-    def definition(self, lang=...):  # -> None:
+    
+    def frame_ids(self): # -> list[Any]:
+        ...
+    
+    def definition(self, lang=...): # -> None:
         """Return definition in specified language"""
         ...
-
-    def examples(self, lang=...):  # -> None:
+    
+    def examples(self, lang=...): # -> None:
         """Return examples in specified language"""
         ...
-
-    def lexname(self):  # -> None:
+    
+    def lexname(self): # -> None:
         ...
-    def lemma_names(self, lang=...):  # -> list[Any]:
+    
+    def lemma_names(self, lang=...): # -> list[Any]:
         """Return all the lemma_names associated with the synset"""
         ...
-
-    def lemmas(self, lang=...):  # -> list[Any] | None:
+    
+    def lemmas(self, lang=...): # -> list[Any] | None:
         """Return all the lemma objects associated with the synset"""
         ...
-
-    def root_hypernyms(self):  # -> list[Any]:
+    
+    def root_hypernyms(self): # -> list[Any]:
         """Get the topmost hypernyms of this synset in WordNet."""
         ...
-
-    def max_depth(self):  # -> int:
+    
+    def max_depth(self): # -> int:
         """
         :return: The length of the longest hypernym path from this
             synset to the root.
         """
         ...
-
-    def min_depth(self):  # -> int:
+    
+    def min_depth(self): # -> int:
         """
         :return: The length of the shortest hypernym path from this
             synset to the root.
         """
         ...
-
-    def closure(self, rel, depth=...):  # -> Generator[Any, Any, None]:
+    
+    def closure(self, rel, depth=...): # -> Generator[Any, Any, None]:
         """
         Return the transitive closure of source under the rel
         relationship, breadth-first, discarding cycles:
@@ -274,8 +337,8 @@ class Synset(_WordNetObject):
         UserWarning: Discarded redundant search for Synset('animal.n.01') at depth 7
         """
         ...
-
-    def tree(self, rel, depth=..., cut_mark=...):  # -> list[Any]:
+    
+    def tree(self, rel, depth=..., cut_mark=...): # -> list[Any]:
         """
         Return the full relation tree, including self,
         discarding cycles:
@@ -318,8 +381,8 @@ class Synset(_WordNetObject):
                [Synset('physical_entity.n.01'), [Synset('entity.n.01')]]]]]]]]]
         """
         ...
-
-    def hypernym_paths(self):  # -> list[list[Self]]:
+    
+    def hypernym_paths(self): # -> list[list[Self]]:
         """
         Get the path(s) from this synset to the root, where each path is a
         list of the synset nodes traversed on the way to the root.
@@ -328,8 +391,8 @@ class Synset(_WordNetObject):
            connecting the initial ``Synset`` node and a root node.
         """
         ...
-
-    def common_hypernyms(self, other):  # -> list[Self | Any]:
+    
+    def common_hypernyms(self, other): # -> list[Self | Any]:
         """
         Find all synsets that are hypernyms of this synset and the
         other synset.
@@ -339,10 +402,8 @@ class Synset(_WordNetObject):
         :return: The synsets that are hypernyms of both synsets.
         """
         ...
-
-    def lowest_common_hypernyms(
-        self, other, simulate_root=..., use_min_depth=...
-    ):  # -> list[Self | Any] | list[Any]:
+    
+    def lowest_common_hypernyms(self, other, simulate_root=..., use_min_depth=...): # -> list[Self | Any] | list[Any]:
         """
         Get a list of lowest synset(s) that both synsets have as a hypernym.
         When `use_min_depth == False` this means that the synset which appears
@@ -383,10 +444,8 @@ class Synset(_WordNetObject):
             synsets
         """
         ...
-
-    def hypernym_distances(
-        self, distance=..., simulate_root=...
-    ):  # -> set[tuple[Self, int]]:
+    
+    def hypernym_distances(self, distance=..., simulate_root=...): # -> set[tuple[Self, int]]:
         """
         Get the path(s) from this synset to the root, counting the distance
         of each node from the initial node on the way. A set of
@@ -399,10 +458,8 @@ class Synset(_WordNetObject):
            a hypernym of the first ``Synset``.
         """
         ...
-
-    def shortest_path_distance(
-        self, other, simulate_root=...
-    ):  # -> float | Literal[0] | None:
+    
+    def shortest_path_distance(self, other, simulate_root=...): # -> float | Literal[0] | None:
         """
         Returns the distance of the shortest path linking the two synsets (if
         one exists). For each synset, all the ancestor nodes and their
@@ -417,10 +474,8 @@ class Synset(_WordNetObject):
             nodes, or None if no path exists.
         """
         ...
-
-    def path_similarity(
-        self, other, verbose=..., simulate_root=...
-    ):  # -> float | None:
+    
+    def path_similarity(self, other, verbose=..., simulate_root=...): # -> float | None:
         """
         Path Distance Similarity:
         Return a score denoting how similar two word senses are, based on the
@@ -447,8 +502,8 @@ class Synset(_WordNetObject):
             itself.
         """
         ...
-
-    def lch_similarity(self, other, verbose=..., simulate_root=...):  # -> float | None:
+    
+    def lch_similarity(self, other, verbose=..., simulate_root=...): # -> float | None:
         """
         Leacock Chodorow Similarity:
         Return a score denoting how similar two word senses are, based on the
@@ -475,8 +530,8 @@ class Synset(_WordNetObject):
             depth.
         """
         ...
-
-    def wup_similarity(self, other, verbose=..., simulate_root=...):  # -> None:
+    
+    def wup_similarity(self, other, verbose=..., simulate_root=...): # -> None:
         """
         Wu-Palmer Similarity:
         Return a score denoting how similar two word senses are, based on the
@@ -512,8 +567,8 @@ class Synset(_WordNetObject):
 
         """
         ...
-
-    def res_similarity(self, other, ic, verbose=...):  # -> float | Literal[0]:
+    
+    def res_similarity(self, other, ic, verbose=...): # -> float | Literal[0]:
         """
         Resnik Similarity:
         Return a score denoting how similar two word senses are, based on the
@@ -530,8 +585,8 @@ class Synset(_WordNetObject):
             have a score of 0 (e.g. N['dog'][0] and N['table'][0]).
         """
         ...
-
-    def jcn_similarity(self, other, ic, verbose=...):  # -> float | Literal[0]:
+    
+    def jcn_similarity(self, other, ic, verbose=...): # -> float | Literal[0]:
         """
         Jiang-Conrath Similarity:
         Return a score denoting how similar two word senses are, based on the
@@ -548,8 +603,8 @@ class Synset(_WordNetObject):
             objects.
         """
         ...
-
-    def lin_similarity(self, other, ic, verbose=...):  # -> float:
+    
+    def lin_similarity(self, other, ic, verbose=...): # -> float:
         """
         Lin Similarity:
         Return a score denoting how similar two word senses are, based on the
@@ -566,15 +621,16 @@ class Synset(_WordNetObject):
             objects, in the range 0 to 1.
         """
         ...
-
-    def __repr__(self):  # -> str:
+    
+    def __repr__(self): # -> str:
         ...
+    
+
 
 class WordNetCorpusReader(CorpusReader):
     """
     A corpus reader used to access wordnet or its variants.
     """
-
     _ENCODING = ...
     _FILEMAP = ...
     _pos_numbers = ...
@@ -586,36 +642,43 @@ class WordNetCorpusReader(CorpusReader):
         directory.
         """
         ...
-
-    def index_sense(self, version=...):  # -> dict[Any, Any]:
+    
+    def index_sense(self, version=...): # -> dict[Any, Any]:
         """Read sense key to synset id mapping from index.sense file in corpus directory"""
         ...
-
-    def map_to_many(self, version=...):  # -> dict[Any, Any]:
+    
+    def map_to_many(self, version=...): # -> dict[Any, Any]:
         ...
-    def map_to_one(self, version=...):  # -> dict[Any, Any]:
+    
+    def map_to_one(self, version=...): # -> dict[Any, Any]:
         ...
-    def map_wn(self, version=...):  # -> dict[Any, Any] | None:
+    
+    def map_wn(self, version=...): # -> dict[Any, Any] | None:
         """Mapping from Wordnet 'version' to currently loaded Wordnet version"""
         ...
-
-    def split_synsets(self, version=...): ...
-    def merged_synsets(self, version=...): ...
-    def of2ss(self, of):  # -> None:
+    
+    def split_synsets(self, version=...):
+        ...
+    
+    def merged_synsets(self, version=...):
+        ...
+    
+    def of2ss(self, of): # -> None:
         """take an id and return the synsets"""
         ...
-
-    def ss2of(self, ss):  # -> str | None:
+    
+    def ss2of(self, ss): # -> str | None:
         """return the ID of the synset"""
         ...
-
-    def add_provs(self, reader):  # -> None:
+    
+    def add_provs(self, reader): # -> None:
         """Add languages from Multilingual Wordnet to the provenance dictionary"""
         ...
-
-    def add_omw(self):  # -> None:
+    
+    def add_omw(self): # -> None:
         ...
-    def add_exomw(self):  # -> None:
+    
+    def add_exomw(self): # -> None:
         """
         Add languages from Extended OMW
 
@@ -626,21 +689,25 @@ class WordNetCorpusReader(CorpusReader):
         [Lemma('intrinsically.r.01.per_se'), Lemma('intrinsically.r.01.as_such')]
         """
         ...
-
-    def langs(self):  # -> list[Any]:
+    
+    def langs(self): # -> list[Any]:
         """return a list of languages supported by Multilingual Wordnet"""
         ...
-
-    def get_version(self):  # -> str | Any | None:
+    
+    def get_version(self): # -> str | Any | None:
         ...
+    
     def lemma(self, name, lang=...):
         """Return lemma object that matches the name"""
         ...
-
-    def lemma_from_key(self, key): ...
-    def synset(self, name):  # -> None:
+    
+    def lemma_from_key(self, key):
         ...
-    def synset_from_pos_and_offset(self, pos, offset):  # -> None:
+    
+    def synset(self, name): # -> None:
+        ...
+    
+    def synset_from_pos_and_offset(self, pos, offset): # -> None:
         """
         - pos: The synset's part of speech, matching one of the module level
           attributes ADJ, ADJ_SAT, ADV, NOUN or VERB ('a', 's', 'r', 'n', or 'v').
@@ -652,7 +719,7 @@ class WordNetCorpusReader(CorpusReader):
         Synset('entity.n.01')
         """
         ...
-
+    
     def synset_from_sense_key(self, sense_key):
         """
         Retrieves synset based on a given sense_key. Sense keys can be
@@ -692,10 +759,8 @@ class WordNetCorpusReader(CorpusReader):
         Synset('drive.n.06')
         """
         ...
-
-    def synsets(
-        self, lemma, pos=..., lang=..., check_exceptions=...
-    ):  # -> list[Any | None] | list[Any]:
+    
+    def synsets(self, lemma, pos=..., lang=..., check_exceptions=...): # -> list[Any | None] | list[Any]:
         """Load all synsets with a given lemma and part of speech tag.
         If no pos is specified, all synsets for all parts of speech
         will be loaded.
@@ -703,72 +768,84 @@ class WordNetCorpusReader(CorpusReader):
         of that language will be returned.
         """
         ...
-
-    def lemmas(self, lemma, pos=..., lang=...):  # -> list[Any]:
+    
+    def lemmas(self, lemma, pos=..., lang=...): # -> list[Any]:
         """Return all Lemma objects with a name matching the specified lemma
         name and part of speech tag. Matches any part of speech tag if none is
         specified."""
         ...
-
-    def all_lemma_names(
-        self, pos=..., lang=...
-    ):  # -> Iterator[Any] | Generator[Any, None, None]:
+    
+    def all_lemma_names(self, pos=..., lang=...): # -> Iterator[Any] | Generator[Any, None, None]:
         """Return all lemma names for all synsets for the given
         part of speech tag and language or languages. If pos is
         not specified, all synsets for all parts of speech will
         be used."""
         ...
-
-    def all_omw_synsets(self, pos=..., lang=...):  # -> Generator[Any, Any, None]:
+    
+    def all_omw_synsets(self, pos=..., lang=...): # -> Generator[Any, Any, None]:
         ...
-    def all_synsets(self, pos=..., lang=...):  # -> Generator[Any, Any, None]:
+    
+    def all_synsets(self, pos=..., lang=...): # -> Generator[Any, Any, None]:
         """Iterate over all synsets with a given part of speech tag.
         If no pos is specified, all synsets for all parts of speech
         will be loaded.
         """
         ...
-
-    def all_eng_synsets(self, pos=...):  # -> Generator[Any, Any, None]:
+    
+    def all_eng_synsets(self, pos=...): # -> Generator[Any, Any, None]:
         ...
-    def words(self, lang=...):  # -> Iterator[Any] | Generator[Any, None, None]:
+    
+    def words(self, lang=...): # -> Iterator[Any] | Generator[Any, None, None]:
         """return lemmas of the given language as list of words"""
         ...
-
-    def synonyms(self, word, lang=...):  # -> list[list[Any]]:
+    
+    def synonyms(self, word, lang=...): # -> list[list[Any]]:
         """return nested list with the synonyms of the different senses of word in the given language"""
         ...
-
-    def doc(self, file=..., lang=...):  # -> bytes | str:
+    
+    def doc(self, file=..., lang=...): # -> bytes | str:
         """Return the contents of readme, license or citation file
         use lang=lang to get the file for an individual language"""
         ...
-
-    def license(self, lang=...):  # -> bytes | str:
+    
+    def license(self, lang=...): # -> bytes | str:
         """Return the contents of LICENSE (for omw)
         use lang=lang to get the license for an individual language"""
         ...
-
-    def readme(self, lang=...):  # -> bytes | str:
+    
+    def readme(self, lang=...): # -> bytes | str:
         """Return the contents of README (for omw)
         use lang=lang to get the readme for an individual language"""
         ...
-
-    def citation(self, lang=...):  # -> bytes | str:
+    
+    def citation(self, lang=...): # -> bytes | str:
         """Return the contents of citation.bib file (for omw)
         use lang=lang to get the citation for an individual language"""
         ...
-
-    def lemma_count(self, lemma):  # -> int:
+    
+    def lemma_count(self, lemma): # -> int:
         """Return the frequency count for this Lemma"""
         ...
-
-    def path_similarity(self, synset1, synset2, verbose=..., simulate_root=...): ...
-    def lch_similarity(self, synset1, synset2, verbose=..., simulate_root=...): ...
-    def wup_similarity(self, synset1, synset2, verbose=..., simulate_root=...): ...
-    def res_similarity(self, synset1, synset2, ic, verbose=...): ...
-    def jcn_similarity(self, synset1, synset2, ic, verbose=...): ...
-    def lin_similarity(self, synset1, synset2, ic, verbose=...): ...
-    def morphy(self, form, pos=..., check_exceptions=...):  # -> None:
+    
+    def path_similarity(self, synset1, synset2, verbose=..., simulate_root=...):
+        ...
+    
+    def lch_similarity(self, synset1, synset2, verbose=..., simulate_root=...):
+        ...
+    
+    def wup_similarity(self, synset1, synset2, verbose=..., simulate_root=...):
+        ...
+    
+    def res_similarity(self, synset1, synset2, ic, verbose=...):
+        ...
+    
+    def jcn_similarity(self, synset1, synset2, ic, verbose=...):
+        ...
+    
+    def lin_similarity(self, synset1, synset2, ic, verbose=...):
+        ...
+    
+    def morphy(self, form, pos=..., check_exceptions=...): # -> None:
         """
         Find a possible base form for the given form, with the given
         part of speech, by checking WordNet's list of exceptional
@@ -791,9 +868,9 @@ class WordNetCorpusReader(CorpusReader):
         >>> wn.morphy('book', wn.ADJ)
         """
         ...
-
+    
     MORPHOLOGICAL_SUBSTITUTIONS = ...
-    def tag2pos(self, tag, tagset=...):  # -> str | None:
+    def tag2pos(self, tag, tagset=...): # -> str | None:
         """
         Convert a tag from one of the tagsets in nltk_data/taggers/universal_tagset to a
         WordNet Part-of-Speech, using Universal Tags (Petrov et al., 2012) as intermediary.
@@ -802,7 +879,7 @@ class WordNetCorpusReader(CorpusReader):
         :param tag: The part-of-speech tag to convert.
         :type tag: str
         :param tagset: The tagset of the input tag. Defaults to "en-ptb".
-            Supported tagsets are those recognised by the `map_tag` function
+            Supported tagsets are those recognized by the `map_tag` function
             from `nltk.tag`. Common examples include:
                 - "en-ptb" (Penn Treebank tagset for English)
                 - "en-brown" (Brown tagset)
@@ -821,10 +898,8 @@ class WordNetCorpusReader(CorpusReader):
             [('Banks', 'NNS', 'n'), ('check', 'VBP', 'v'), ('books', 'NNS', 'n'), ('.', '.', None)]
         """
         ...
-
-    def ic(
-        self, corpus, weight_senses_equally=..., smoothing=...
-    ):  # -> dict[Any, Any]:
+    
+    def ic(self, corpus, weight_senses_equally=..., smoothing=...): # -> dict[Any, Any]:
         """
         Creates an information content lookup dictionary from a corpus.
 
@@ -842,8 +917,8 @@ class WordNetCorpusReader(CorpusReader):
         :return: An information content dictionary
         """
         ...
-
-    def custom_lemmas(self, tab_file, lang):  # -> None:
+    
+    def custom_lemmas(self, tab_file, lang): # -> None:
         """
         Reads a custom tab file containing mappings of lemmas in the given
         language to Princeton WordNet 3.0 synset offsets, allowing NLTK's
@@ -857,14 +932,12 @@ class WordNetCorpusReader(CorpusReader):
         :param: lang ISO 639-3 code of the language of the tab file
         """
         ...
-
-    def disable_custom_lemmas(self, lang):  # -> None:
+    
+    def disable_custom_lemmas(self, lang): # -> None:
         """prevent synsets from being mistakenly added"""
         ...
-
-    def digraph(
-        self, inputs, rel=..., pos=..., maxdepth=..., shapes=..., attr=..., verbose=...
-    ):  # -> str:
+    
+    def digraph(self, inputs, rel=..., pos=..., maxdepth=..., shapes=..., attr=..., verbose=...): # -> str:
         """
         Produce a graphical representation from 'inputs' (a list of
         start nodes, which can be a mix of Synsets, Lemmas and/or words),
@@ -904,13 +977,17 @@ class WordNetCorpusReader(CorpusReader):
         <BLANKLINE>
         """
         ...
+    
+
 
 class WordNetICCorpusReader(CorpusReader):
     """
     A corpus reader for the WordNet information content corpus.
     """
-    def __init__(self, root, fileids) -> None: ...
-    def ic(self, icfile):  # -> dict[Any, Any]:
+    def __init__(self, root, fileids) -> None:
+        ...
+    
+    def ic(self, icfile): # -> dict[Any, Any]:
         """
         Load an information content file from the wordnet_ic corpus
         and return a dictionary.  This dictionary has just two keys,
@@ -922,12 +999,27 @@ class WordNetICCorpusReader(CorpusReader):
         :return: An information content dictionary
         """
         ...
+    
 
-def path_similarity(synset1, synset2, verbose=..., simulate_root=...): ...
-def lch_similarity(synset1, synset2, verbose=..., simulate_root=...): ...
-def wup_similarity(synset1, synset2, verbose=..., simulate_root=...): ...
-def res_similarity(synset1, synset2, ic, verbose=...): ...
-def jcn_similarity(synset1, synset2, ic, verbose=...): ...
-def lin_similarity(synset1, synset2, ic, verbose=...): ...
-def information_content(synset, ic):  # -> float:
+
+def path_similarity(synset1, synset2, verbose=..., simulate_root=...):
     ...
+
+def lch_similarity(synset1, synset2, verbose=..., simulate_root=...):
+    ...
+
+def wup_similarity(synset1, synset2, verbose=..., simulate_root=...):
+    ...
+
+def res_similarity(synset1, synset2, ic, verbose=...):
+    ...
+
+def jcn_similarity(synset1, synset2, ic, verbose=...):
+    ...
+
+def lin_similarity(synset1, synset2, ic, verbose=...):
+    ...
+
+def information_content(synset, ic): # -> float:
+    ...
+

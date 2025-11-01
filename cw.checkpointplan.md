@@ -6,22 +6,13 @@
 
 1. intent matching
 
----
+Classification as a fallback measure.
 
-Step 1. wordnet lemmatise and POS tag it
+After lemmatising and removing stop words, common word patterns seem to be an efficient way of
+determining the question being asked.
 
-Step 2. process
-
----
-
-- classification
-
----
-
--
-
-- I wanna use WordNetLemmatizer
-- then reduce all inputs to normal forms
+There may be fallback cases though, where common word patterns are not matched, where an intent
+classification may help find a more appropriate response for the message.
 
 2. small talk handling
 
@@ -33,17 +24,11 @@ Step 2. process
 
 3. discoverability
 
-- keywords approach (maybe bag of words)
-- in particular the word 'you' seems particularly important
 - also a word referencing capabilities in some way
   - can, able, capable, capability, powers, abilities, tools, superpowers
 - maybe template based response and if we detect a clear question we answer than first then
   contextually remove it from the remaining summary
 
-<!--  -->
-
 4. question_answering
 
 - search engine model
-
-<!-- easy just follow code from lab -->

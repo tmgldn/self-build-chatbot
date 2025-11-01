@@ -102,7 +102,7 @@ class AbstractLazySequence:
         """Return the number of times this list contains ``value``."""
         ...
     
-    def index(self, value, start=..., stop=...):
+    def index(self, value, start=..., stop=...): # -> int:
         """Return the index of the first occurrence of ``value`` in this
         list that is greater than or equal to ``start`` and less than
         ``stop``.  Negative start and stop values are treated like negative

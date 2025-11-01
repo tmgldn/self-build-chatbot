@@ -177,7 +177,7 @@ class FreqDist(Counter):
         """
         ...
     
-    def plot(self, *args, title=..., cumulative=..., percents=..., show=..., **kwargs):
+    def plot(self, *args, title=..., cumulative=..., percents=..., show=..., **kwargs): # -> Axes:
         """
         Plot samples from the frequency distribution
         displaying the most frequent sample first.  If an integer
@@ -1222,7 +1222,7 @@ class ConditionalFreqDist(defaultdict):
         """
         ...
     
-    def plot(self, *args, samples=..., title=..., cumulative=..., percents=..., conditions=..., show=..., **kwargs):
+    def plot(self, *args, samples=..., title=..., cumulative=..., percents=..., conditions=..., show=..., **kwargs): # -> Axes:
         """
         Plot the given samples from the conditional frequency distribution.
         For a cumulative plot, specify cumulative=True. Additional ``*args`` and

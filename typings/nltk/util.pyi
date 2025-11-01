@@ -652,6 +652,6 @@ def pairwise(iterable): # -> zip[tuple[Any, Any]]:
     """s -> (s0,s1), (s1,s2), (s2, s3), ..."""
     ...
 
-def parallelize_preprocess(func, iterator, processes, progress_bar=...): # -> map[Any] | Generator[Any | None, Any, None] | list[Any | None]:
+def parallelize_preprocess(func, iterator, processes, progress_bar=...): # -> map[Any] | list[Any]:
     ...
 

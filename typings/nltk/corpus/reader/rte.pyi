@@ -7,7 +7,7 @@ from nltk.corpus.reader.util import *
 from nltk.corpus.reader.xmldocs import *
 
 """
-Corpus reader for the recognising Textual Entailment (RTE) Challenge Corpora.
+Corpus reader for the Recognizing Textual Entailment (RTE) Challenge Corpora.
 
 The files were taken from the RTE1, RTE2 and RTE3 datasets and the files
 were regularized.
@@ -33,8 +33,7 @@ In order to provide globally unique IDs for each pair, a new attribute
 file, taking values 1, 2 or 3. The GID is formatted 'm-n', where 'm' is the
 challenge number and 'n' is the pair ID.
 """
-
-def norm(value_string):  # -> int:
+def norm(value_string): # -> int:
     """
     Normalize the string value in an RTE pair's ``value`` or ``entailment``
     attribute as an integer (1, 0).
@@ -53,17 +52,7 @@ class RTEPair:
     ``entailment`` in RTE2 and RTE3. These both get mapped on to the ``entailment``
     attribute of this class.
     """
-    def __init__(
-        self,
-        pair,
-        challenge=...,
-        id=...,
-        text=...,
-        hyp=...,
-        value=...,
-        task=...,
-        length=...,
-    ) -> None:
+    def __init__(self, pair, challenge=..., id=..., text=..., hyp=..., value=..., task=..., length=...) -> None:
         """
         :param challenge: version of the RTE challenge (i.e., RTE1, RTE2 or RTE3)
         :param id: identifier for the pair
@@ -74,9 +63,11 @@ class RTEPair:
         :param length: attribute for the length of the text of the pair
         """
         ...
-
-    def __repr__(self):  # -> str:
+    
+    def __repr__(self): # -> str:
         ...
+    
+
 
 class RTECorpusReader(XMLCorpusReader):
     """
@@ -85,9 +76,7 @@ class RTECorpusReader(XMLCorpusReader):
     This is just a wrapper around the XMLCorpusReader. See module docstring above for the expected
     structure of input documents.
     """
-    def pairs(
-        self, fileids
-    ):  # -> str | ConcatenatedCorpusView | LazyConcatenation | list[Any] | tuple[()] | Element[str]:
+    def pairs(self, fileids): # -> str | ConcatenatedCorpusView | LazyConcatenation | list[Any] | tuple[()] | Element[str]:
         """
         Build a list of RTEPairs from a RTE corpus.
 
@@ -96,3 +85,6 @@ class RTECorpusReader(XMLCorpusReader):
         :rtype: list(RTEPair)
         """
         ...
+    
+
+

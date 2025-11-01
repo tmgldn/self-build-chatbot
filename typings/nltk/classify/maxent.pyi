@@ -50,7 +50,6 @@ performed by classes that implement the ``MaxentFeatureEncodingI``
 interface.
 """
 __docformat__ = ...
-
 class MaxentClassifier(ClassifierI):
     """
     A maximum entropy classifier (also known as a "conditional
@@ -87,41 +86,46 @@ class MaxentClassifier(ClassifierI):
         :param logarithmic: If false, then use non-logarithmic weights.
         """
         ...
-
-    def labels(self): ...
-    def set_weights(self, new_weights):  # -> None:
+    
+    def labels(self):
+        ...
+    
+    def set_weights(self, new_weights): # -> None:
         """
         Set the feature weight vector for this classifier.
         :param new_weights: The new feature weight vector.
         :type new_weights: list of float
         """
         ...
-
-    def weights(self):  # -> Any:
+    
+    def weights(self): # -> Any:
         """
         :return: The feature weight vector for this classifier.
         :rtype: list of float
         """
         ...
-
-    def classify(self, featureset): ...
-    def prob_classify(self, featureset):  # -> DictionaryProbDist:
+    
+    def classify(self, featureset):
         ...
-    def explain(self, featureset, columns=...):  # -> None:
+    
+    def prob_classify(self, featureset): # -> DictionaryProbDist:
+        ...
+    
+    def explain(self, featureset, columns=...): # -> None:
         """
         Print a table showing the effect of each of the features in
         the given feature set, and how they combine to determine the
         probabilities of each label for that featureset.
         """
         ...
-
-    def most_informative_features(self, n=...):  # -> list[int]:
+    
+    def most_informative_features(self, n=...): # -> list[int]:
         """
         Generates the ranked list of informative features from most to least.
         """
         ...
-
-    def show_most_informative_features(self, n=..., show=...):  # -> None:
+    
+    def show_most_informative_features(self, n=..., show=...): # -> None:
         """
         :param show: all, neg, or pos (for negative-only or positive-only)
         :type show: str
@@ -129,22 +133,13 @@ class MaxentClassifier(ClassifierI):
         :type n: int
         """
         ...
-
-    def __repr__(self):  # -> str:
+    
+    def __repr__(self): # -> str:
         ...
-
+    
     ALGORITHMS = ...
     @classmethod
-    def train(
-        cls,
-        train_toks,
-        algorithm=...,
-        trace=...,
-        encoding=...,
-        labels=...,
-        gaussian_prior_sigma=...,
-        **cutoffs,
-    ):  # -> MaxentClassifier | TadmMaxentClassifier:
+    def train(cls, train_toks, algorithm=..., trace=..., encoding=..., labels=..., gaussian_prior_sigma=..., **cutoffs): # -> MaxentClassifier | TadmMaxentClassifier:
         """
         Train a new maxent classifier based on the given corpus of
         training samples.  This classifier will have its weights
@@ -197,9 +192,10 @@ class MaxentClassifier(ClassifierI):
               log likelihood by less than ``v``.
         """
         ...
+    
+
 
 ConditionalExponentialClassifier = MaxentClassifier
-
 class MaxentFeatureEncodingI:
     """
     A mapping that converts a set of input-feature values to a vector
@@ -233,7 +229,7 @@ class MaxentFeatureEncodingI:
         :rtype: list(tuple(int, int))
         """
         ...
-
+    
     def length(self):
         """
         :return: The size of the fixed-length joint-feature vectors
@@ -241,7 +237,7 @@ class MaxentFeatureEncodingI:
         :rtype: int
         """
         ...
-
+    
     def labels(self):
         """
         :return: A list of the \"known labels\" -- i.e., all labels
@@ -250,7 +246,7 @@ class MaxentFeatureEncodingI:
         :rtype: list
         """
         ...
-
+    
     def describe(self, fid):
         """
         :return: A string describing the value of the joint-feature
@@ -258,7 +254,7 @@ class MaxentFeatureEncodingI:
         :rtype: str
         """
         ...
-
+    
     def train(cls, train_toks):
         """
         Construct and return new feature encoding, based on a given
@@ -270,6 +266,8 @@ class MaxentFeatureEncodingI:
             and the second of which is a classification label.
         """
         ...
+    
+
 
 class FunctionBackedMaxentFeatureEncoding(MaxentFeatureEncodingI):
     """
@@ -301,14 +299,20 @@ class FunctionBackedMaxentFeatureEncoding(MaxentFeatureEncodingI):
             for some value of ``fs``.
         """
         ...
+    
+    def encode(self, featureset, label):
+        ...
+    
+    def length(self): # -> Any:
+        ...
+    
+    def labels(self): # -> Any:
+        ...
+    
+    def describe(self, fid): # -> Literal['no description available']:
+        ...
+    
 
-    def encode(self, featureset, label): ...
-    def length(self):  # -> Any:
-        ...
-    def labels(self):  # -> Any:
-        ...
-    def describe(self, fid):  # -> Literal['no description available']:
-        ...
 
 class BinaryMaxentFeatureEncoding(MaxentFeatureEncodingI):
     """
@@ -350,9 +354,7 @@ class BinaryMaxentFeatureEncoding(MaxentFeatureEncodingI):
     These always-on features allow the maxent model to directly model
     the prior probabilities of each label.
     """
-    def __init__(
-        self, labels, mapping, unseen_features=..., alwayson_features=...
-    ) -> None:
+    def __init__(self, labels, mapping, unseen_features=..., alwayson_features=...) -> None:
         """
         :param labels: A list of the \"known labels\" for this encoding.
 
@@ -370,17 +372,21 @@ class BinaryMaxentFeatureEncoding(MaxentFeatureEncodingI):
            features in the generated joint-feature vectors.
         """
         ...
-
-    def encode(self, featureset, label):  # -> list[Any]:
+    
+    def encode(self, featureset, label): # -> list[Any]:
         ...
-    def describe(self, f_id):  # -> str | None:
+    
+    def describe(self, f_id): # -> str | None:
         ...
-    def labels(self):  # -> list[Any]:
+    
+    def labels(self): # -> list[Any]:
         ...
-    def length(self):  # -> int:
+    
+    def length(self): # -> int:
         ...
+    
     @classmethod
-    def train(cls, train_toks, count_cutoff=..., labels=..., **options):  # -> Self:
+    def train(cls, train_toks, count_cutoff=..., labels=..., **options): # -> Self:
         """
         Construct and return new feature encoding, based on a given
         training corpus ``train_toks``.  See the class description
@@ -408,6 +414,8 @@ class BinaryMaxentFeatureEncoding(MaxentFeatureEncodingI):
             ``unseen_features`` and ``alwayson_features``.
         """
         ...
+    
+
 
 class GISEncoding(BinaryMaxentFeatureEncoding):
     """
@@ -423,9 +431,7 @@ class GISEncoding(BinaryMaxentFeatureEncoding):
       - The feature vector must sum to a constant non-negative number
         for every token.
     """
-    def __init__(
-        self, labels, mapping, unseen_features=..., alwayson_features=..., C=...
-    ) -> None:
+    def __init__(self, labels, mapping, unseen_features=..., alwayson_features=..., C=...) -> None:
         """
         :param C: The correction constant.  The value of the correction
             feature is based on this value.  In particular, its value is
@@ -433,35 +439,45 @@ class GISEncoding(BinaryMaxentFeatureEncoding):
         :seealso: ``BinaryMaxentFeatureEncoding.__init__``
         """
         ...
-
+    
     @property
-    def C(self):  # -> int:
+    def C(self): # -> int:
         """The non-negative constant that all encoded feature vectors
         will sum to."""
         ...
+    
+    def encode(self, featureset, label): # -> list[Any]:
+        ...
+    
+    def length(self): # -> int:
+        ...
+    
+    def describe(self, f_id): # -> str | None:
+        ...
+    
 
-    def encode(self, featureset, label):  # -> list[Any]:
-        ...
-    def length(self):  # -> int:
-        ...
-    def describe(self, f_id):  # -> str | None:
-        ...
 
 class TadmEventMaxentFeatureEncoding(BinaryMaxentFeatureEncoding):
-    def __init__(
-        self, labels, mapping, unseen_features=..., alwayson_features=...
-    ) -> None: ...
-    def encode(self, featureset, label):  # -> list[Any]:
+    def __init__(self, labels, mapping, unseen_features=..., alwayson_features=...) -> None:
         ...
-    def labels(self):  # -> list[Any]:
+    
+    def encode(self, featureset, label): # -> list[Any]:
         ...
-    def describe(self, fid):  # -> tuple[Any, Any] | None:
+    
+    def labels(self): # -> list[Any]:
         ...
-    def length(self):  # -> int:
+    
+    def describe(self, fid): # -> tuple[Any, Any] | None:
         ...
+    
+    def length(self): # -> int:
+        ...
+    
     @classmethod
-    def train(cls, train_toks, count_cutoff=..., labels=..., **options):  # -> Self:
+    def train(cls, train_toks, count_cutoff=..., labels=..., **options): # -> Self:
         ...
+    
+
 
 class TypedMaxentFeatureEncoding(MaxentFeatureEncodingI):
     """
@@ -519,9 +535,7 @@ class TypedMaxentFeatureEncoding(MaxentFeatureEncodingI):
     These always-on features allow the maxent model to directly model
     the prior probabilities of each label.
     """
-    def __init__(
-        self, labels, mapping, unseen_features=..., alwayson_features=...
-    ) -> None:
+    def __init__(self, labels, mapping, unseen_features=..., alwayson_features=...) -> None:
         """
         :param labels: A list of the \"known labels\" for this encoding.
 
@@ -539,24 +553,28 @@ class TypedMaxentFeatureEncoding(MaxentFeatureEncodingI):
            features in the generated joint-feature vectors.
         """
         ...
-
-    def encode(self, featureset, label):  # -> list[Any]:
+    
+    def encode(self, featureset, label): # -> list[Any]:
         ...
-    def describe(self, f_id):  # -> str | None:
+    
+    def describe(self, f_id): # -> str | None:
         ...
-    def labels(self):  # -> list[Any]:
+    
+    def labels(self): # -> list[Any]:
         ...
-    def length(self):  # -> int:
+    
+    def length(self): # -> int:
         ...
+    
     @classmethod
-    def train(cls, train_toks, count_cutoff=..., labels=..., **options):  # -> Self:
+    def train(cls, train_toks, count_cutoff=..., labels=..., **options): # -> Self:
         """
         Construct and return new feature encoding, based on a given
         training corpus ``train_toks``.  See the class description
         ``TypedMaxentFeatureEncoding`` for a description of the
         joint-features that will be included in this encoding.
 
-        Note: recognised feature values types are (int, float), over
+        Note: recognized feature values types are (int, float), over
         types are interpreted as regular binary features.
 
         :type train_toks: list(tuple(dict, str))
@@ -580,10 +598,10 @@ class TypedMaxentFeatureEncoding(MaxentFeatureEncodingI):
             ``unseen_features`` and ``alwayson_features``.
         """
         ...
+    
 
-def train_maxent_classifier_with_gis(
-    train_toks, trace=..., encoding=..., labels=..., **cutoffs
-):
+
+def train_maxent_classifier_with_gis(train_toks, trace=..., encoding=..., labels=..., **cutoffs):
     """
     Train a new ``ConditionalExponentialClassifier``, using the given
     training samples, using the Generalized Iterative Scaling
@@ -595,13 +613,13 @@ def train_maxent_classifier_with_gis(
     """
     ...
 
-def calculate_empirical_fcount(train_toks, encoding):  # -> _Array1D[Any]:
+def calculate_empirical_fcount(train_toks, encoding): # -> _Array1D[Any]:
     ...
-def calculate_estimated_fcount(classifier, train_toks, encoding):  # -> _Array1D[Any]:
+
+def calculate_estimated_fcount(classifier, train_toks, encoding): # -> _Array1D[Any]:
     ...
-def train_maxent_classifier_with_iis(
-    train_toks, trace=..., encoding=..., labels=..., **cutoffs
-):
+
+def train_maxent_classifier_with_iis(train_toks, trace=..., encoding=..., labels=..., **cutoffs):
     """
     Train a new ``ConditionalExponentialClassifier``, using the given
     training samples, using the Improved Iterative Scaling algorithm.
@@ -613,7 +631,7 @@ def train_maxent_classifier_with_iis(
     """
     ...
 
-def calculate_nfmap(train_toks, encoding):  # -> dict[Any, int]:
+def calculate_nfmap(train_toks, encoding): # -> dict[Any, int]:
     """
     Construct a map that can be used to compress ``nf`` (which is
     typically sparse).
@@ -635,16 +653,7 @@ def calculate_nfmap(train_toks, encoding):  # -> dict[Any, int]:
     """
     ...
 
-def calculate_deltas(
-    train_toks,
-    classifier,
-    unattested,
-    ffreq_empirical,
-    nfmap,
-    nfarray,
-    nftranspose,
-    encoding,
-):  # -> _Array1D[Any]:
+def calculate_deltas(train_toks, classifier, unattested, ffreq_empirical, nfmap, nfarray, nftranspose, encoding): # -> _Array1D[Any]:
     r"""
     Calculate the update values for the classifier weights for
     this iteration of IIS.  These update weights are the value of
@@ -707,9 +716,7 @@ def calculate_deltas(
     """
     ...
 
-def train_maxent_classifier_with_megam(
-    train_toks, trace=..., encoding=..., labels=..., gaussian_prior_sigma=..., **kwargs
-):  # -> MaxentClassifier:
+def train_maxent_classifier_with_megam(train_toks, trace=..., encoding=..., labels=..., gaussian_prior_sigma=..., **kwargs): # -> MaxentClassifier:
     """
     Train a new ``ConditionalExponentialClassifier``, using the given
     training samples, using the external ``megam`` library.  This
@@ -724,18 +731,22 @@ def train_maxent_classifier_with_megam(
 
 class TadmMaxentClassifier(MaxentClassifier):
     @classmethod
-    def train(cls, train_toks, **kwargs):  # -> Self:
+    def train(cls, train_toks, **kwargs): # -> Self:
         ...
+    
 
-def load_maxent_params(
-    tab_dir,
-):  # -> tuple[NDArray[float64], dict[tuple[Any, int | Any | bool | None, Any], int], list[Any], dict[Any, int]]:
-    ...
-def save_maxent_params(wgt, mpg, lab, aon, tab_dir=...):  # -> None:
-    ...
-def maxent_pos_tagger():  # -> ClassifierBasedPOSTagger:
-    ...
-def demo():  # -> None:
+
+def load_maxent_params(tab_dir): # -> tuple[NDArray[float64], dict[tuple[Any, int | Any | bool | None, Any], int], list[Any], dict[Any, int]]:
     ...
 
-if __name__ == "__main__": ...
+def save_maxent_params(wgt, mpg, lab, aon, tab_dir=...): # -> None:
+    ...
+
+def maxent_pos_tagger(): # -> ClassifierBasedPOSTagger:
+    ...
+
+def demo(): # -> None:
+    ...
+
+if __name__ == "__main__":
+    ...

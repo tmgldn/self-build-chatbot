@@ -394,7 +394,7 @@ def switch_p_tagger(lang): # -> PerceptronTagger:
     """
     ...
 
-def load(resource_url, format=..., cache=..., verbose=..., logic_parser=..., fstruct_reader=..., encoding=...): # -> PunktTokenizer | Maxent_NE_Chunker | ClassifierBasedPOSTagger | PerceptronTagger | bytes | str | _UrlopenRet | CFG | PCFG | FeatureGrammar | list[Any] | Valuation:
+def load(resource_url, format=..., cache=..., verbose=..., logic_parser=..., fstruct_reader=..., encoding=...): # -> PunktTokenizer | Maxent_NE_Chunker | ClassifierBasedPOSTagger | PerceptronTagger | _UrlopenRet | CFG | PCFG | FeatureGrammar | list[Any] | Valuation:
     """
     Load a given resource from the NLTK data package.  The following
     resource formats are currently supported:

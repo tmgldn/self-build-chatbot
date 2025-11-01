@@ -414,7 +414,7 @@ class ElementWrapper:
     
 
 
-def slice_bounds(sequence, slice_obj, allow_step=...): # -> tuple[Any | int, Any | int, Any | Literal[1]] | tuple[Any | int, int | Any]:
+def slice_bounds(sequence, slice_obj, allow_step=...): # -> tuple[Any, Any, Any | Literal[1]] | tuple[Any | int, int | Any]:
     """
     Given a slice, return the corresponding (start, stop) bounds,
     taking into account None indices and negative indices.  The

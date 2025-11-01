@@ -1,10 +1,3 @@
-
-# swaps to add
-# 't -> not
-# n't -> not
-# nor -> or
-# whom -> who
-
 # articles
 a
 an
@@ -24,6 +17,12 @@ will
 being
 had
 been
+
+# to feel
+feel
+feels
+feeling
+felt
 
 # vague words
 about
@@ -47,6 +46,7 @@ would
 should
 both
 to
+please
 
 # words that only have meaning with deep context
 this
@@ -92,6 +92,7 @@ yourselves
 it
 itself
 's
+of
 
 # empty verb do
 do
@@ -102,6 +103,7 @@ done
 
 # empty verb use
 use
+uses
 used
 using
 usage
@@ -118,7 +120,14 @@ exploit
 exploited
 exploiting
 
+# empty verb make
+make
+makes
+made
+making
+
 # auxiliary verbs
+able
 can
 could
 do

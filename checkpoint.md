@@ -10,8 +10,8 @@ you ask the user their name and you store it and you use it in subsequent turns
 
 for q-a, you simply use the Q&A dataset from Lab 2 at this point
 
-- Hi/Hello
-- What is my name?
-- How are you?
-- What can you do?
-- What are stocks and bonds?
+- [x] Hi/Hello
+- [x] What is my name?
+- [x] How are you?
+- [x] What can you do?
+- [x] What are stocks and bonds?

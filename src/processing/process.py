@@ -1,13 +1,15 @@
-from typing import Tuple, Union
+from typing import Tuple
 
-from src.processing.alias import thesaurus_based_choice
+from src.processing.preprocess import to_tokens
+from src.processing.intents import (
+    discoverability,
+    identity,
+    is_cli_command,
+    question_answering,
+    small_talk,
+)
 from src.types.types import Context
 
-from nltk.stem.wordnet import WordNetLemmatizer
-from nltk.tokenize import word_tokenize
-import nltk
-
-import os
 
 name_prefixes = [
     " is ",
@@ -21,38 +23,9 @@ name_prefixes = [
 ]
 
 
-lemmatiser = WordNetLemmatizer()
-
-# assumption for checkpoint only: these stopwords are adequate
-# but this stopwords list can definitely be improved
-stops: set[str] = set()
-with open(
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "stopwords.txt"),
-    "r",
-    encoding="utf-8",
-) as f:
-    for line in f:
-        line = line.strip()
-        if len(line) > 0 and not line.startswith("#"):
-            stops.add(line)
-
-
-def safe_pos(pos: str) -> Union[str, None]:
-    if pos == "VERB":
-        return "v"
-    if pos == "NOUN":
-        return "n"
-    if pos == "ADJ":
-        return "a"
-    if pos == "ADV":
-        return "r"
-    return None
-
-
 def process(user_input: str, context: Context) -> Tuple[str, bool]:
     if context["name"] is None:
         lower = user_input.lower()
-
         name = user_input.strip()
         latest_index = 0
 
@@ -76,51 +49,38 @@ def process(user_input: str, context: Context) -> Tuple[str, bool]:
         else:
             context["name"] = name
             return (
-                f"Nice to meet you, {name}!\n     What can I help you with?\n     \033[0m\033[2m(to end the chat type 'quit' or 'exit')\033[0m",
+                f"Nice to meet you, {name}! What can I do for you?"
+                + (
+                    "\n\033[0m\033[2m(to end the chat type 'quit' or 'exit')\033[0m"
+                    if context["is_debug"]
+                    else ""
+                ),
                 False,
             )
     else:
-        pos_tagged: list[tuple[str, str]] = nltk.pos_tag(
-            word_tokenize(user_input), tagset="universal"
-        )
-        # assumption for checkpoint only: each message is a single sentence
-        # but by project end, I will be splitting these into statements
+        tokens = to_tokens(user_input)
 
-        lemmatised: list[tuple[str, str, str]] = []
-        for word, pos_ in pos_tagged:
-            if word == "'s" and pos_ == "VERB":
-                # 'It is' contraction - strip "'s" in this case only
-                # since 'is' is already marked as a stopword...
-                # but if POS is PRT then it can stay
-                continue
+        if len(tokens) == 1 and (tokens[0][0] == "exit" or tokens[0][0] == "quit"):
+            return ("", True)
 
-            pos = safe_pos(pos_)
+        if context["is_debug"]:
+            print("\033[2m" + " ".join(map(lambda x: x[0], tokens)) + "\033[0m")
 
-            alias = thesaurus_based_choice(word, pos)
-            # ^ this function is very slow at the moment
-            # but its probably quite easy to cache tbh
+        max_p = -0.1
+        max_m = ""
 
-            if pos is not None:
-                w = lemmatiser.lemmatize(alias, pos=pos).lower()
-                if w not in stops:
-                    lemmatised.append((w, pos_, word))
-            elif pos_ != ".":
-                w = word.lower()
-                if w not in stops:
-                    lemmatised.append((w, pos_, word))
+        for p_fn in [
+            is_cli_command,
+            identity,
+            small_talk,
+            discoverability,
+            question_answering,
+        ]:
+            (p, m) = p_fn(tokens, context)
+            if p > max_p:
+                max_p = p
+                max_m = m
+                if max_p == 1:
+                    break
 
-        # print(lemmatised)
-
-        return (" ".join(map(lambda x: x[0], lemmatised)), False)
-
-        # print(post)
-
-
-# lower = user_input.lower()
-# if lower == "quit" or lower == "exit":
-#     return ("Goodbye!", True)
-# else:
-#     return (
-#         f"{context['name']} said a message with length {len(user_input)}",
-#         False,
-#     )
+        return (max_m, False)
