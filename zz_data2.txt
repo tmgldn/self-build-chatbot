@@ -1,0 +1,27 @@
+# "Hello! <What is your name?>"
+
+Can have Nat try and fill out a file
+
+- [x] how_are_you "I don't have feelings, but thank you for asking! How can I help you?"
+- [x] whats_my_name "I have your name down as {name}. Would you like to change it?"
+- [x] change_my_name "What would you like to change your name to?"
+- [*] my_name_is "I will now call you {name}." "Nice to meet you, {name}! How can I assist you today?"
+- [x] can_you_help_with_calendar "Sure! I can help you create calendar events. Would you like to create one now?"
+- [x] what_can_you_do "I can help with creating calendar events. I can also ... . What would you like to do?"
+
+- [x] create_event "Please provide the details for the event: name; start date and time; end date and time; location."
+- [x] confirmed_event_details_correct "Your event has been successfully created. Here is the .ics file: [link to .ics file]"
+- [x] undo_last "The last step has been undone."
+- [x] hows_the_weather "I'm sorry, but I don't have real-time weather data. However, I can tell you that the weather in {location} is usually {weather_description} this time of year."
+- [*] change_the_theme "Please choose a theme: {theme_name}, {theme_name}, or {theme_name}?"
+- [x] chose_theme "You have selected the {theme_name} theme."
+- [x] unactionable_message "I'm sorry, but I couldn't make sense of that. [give examples of valid submissions for current stage]"
+
+---
+
+- [ ] provided_event_details_missing_name "What is the name of the event? (default: 'Event')"
+- [ ] provided_event_details_missing_start_date "When is the event?"
+- [ ] provided_event_details_missing_start_date_time "What time is the event? Or is it an all day event?"
+- [ ] provided_event_details_missing_end "How long is the event? Alternatively - when does it end?"
+- [ ] provided_event_details_missing_location "Would you like to add the event's location? (default: empty)"
+- [ ] provided_enough_event_details "Just to confirm, the event '{event_name}' is on {event_date} from {start_time} to {end_time}{'at {location}' if location else ''}. Is that correct?"

@@ -1,0 +1,6 @@
+# [hows_the_weather]
+# AI: How can I help you today?
+# You: ___
+# AI: I'm sorry, but I don't have real-time weather data. However, I can tell you that the weather in <location> is usually ...
+#
+# use %l for a location. can be an empty statement (what's the weather like over there) or something more serious; will answer it the same way anyway

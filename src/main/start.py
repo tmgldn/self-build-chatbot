@@ -1,45 +1,86 @@
-import sys
-from typing import Callable
-from src.processing.process import process
-from src.types.types import Context
+from src.helpers.helpers import no_effect, say
+from src.states.states import get_node
+from src.types.types import (
+    BotMessage,
+    BotMessageFn,
+    ClassMeta,
+    ClassFnMeta,
+    ClassMlMeta,
+    Context,
+    EffectFn,
+    Intent,
+    NodeId,
+)
 
 
-class Chatbot:
-    def __init__(
-        self,
-        input_: Callable[[str], str] = input,
-        print_: Callable[[str], None] = print,
-        is_debug: bool = False,
-    ):
-        self.input = input_
-        self.print = print_
+def input_to_tokens(user_input) -> list[str]:
+    # TODO: implement this fully
+    return user_input.lower().split()
 
-        # loading in this pre-trained model can take a while, so add indicator
-        if print == print_ and is_debug:
-            print("\033[2mLoading...\033[0m", end="", flush=True)
 
-        # do slow things here...
-        self.context: Context = {"name": None, "is_debug": is_debug}
+def ml_classify(user_input, classes: list[ClassMlMeta]) -> list[tuple[float, Intent]]:
+    # TODO: implement this
+    return []
 
-        if print == print_ and is_debug:
-            # wipe the line
-            sys.stdout.write("\r\033[K")
 
-    def start(self):
-        self.print("\033[34m\033[1mBot:\033[0m \033[34mHello! What's your name?\033[0m")
-        while True:
-            (response, should_end) = process(
-                self.input("\033[1mYou: \033[0m"), self.context
-            )
-            if should_end:
-                break
-            else:
-                self.print(f"\033[34m\033[1mBot:\033[0m \033[34m{response}\033[0m")
+ClassResult = tuple[float, NodeId, BotMessageFn, EffectFn]
 
-    def run(self, input: str):
-        return process(input, self.context)[0]
+
+def process_input(
+    user_input: str, classifiers: list[ClassMeta], ctx: Context
+) -> tuple[BotMessage, NodeId]:
+    tokens = input_to_tokens(user_input)
+    ml_classes: list[ClassMlMeta] = list(filter(lambda x: x[0] == "ml", classifiers))  # type: ignore
+    fn_classes: list[ClassFnMeta] = list(filter(lambda x: x[0] == "fn", classifiers))  # type: ignore
+
+    results: list[ClassResult] = []
+
+    if len(ml_classes) > 0:
+        for confidence, intent in ml_classify(tokens, ml_classes):
+            ml_class_idx = 0
+            for idx, ml_class in enumerate(ml_classes):
+                if ml_class[1] == intent:
+                    ml_class_idx = idx
+                    break
+            _, intent, node_id, message_fn, effect_fn = ml_classes[ml_class_idx]
+            results.append((confidence, node_id, message_fn, effect_fn))
+
+    for _, fn in fn_classes:
+        for confidence, node_id, message_fn, effect_fn in fn(tokens, ctx):
+            results.append((confidence, node_id, message_fn, effect_fn))
+
+    max_result = (
+        0.1,
+        ctx["node_id"],
+        say("Sorry, I couldn't quite get that, try again."),
+        no_effect,
+    )
+    for result in results:
+        if result[0] >= max_result[0]:
+            max_result = result
+
+    _, node_id, message_fn, effect_fn = max_result
+
+    effect_fn(tokens, ctx)
+
+    return (
+        message_fn(tokens, ctx),
+        node_id,
+    )
+
+
+def run():
+    print("Hello! What is your name?")
+    node_id = "what_is_your_name"
+    ctx: Context = {"node_id": node_id, "name": None}
+
+    while node_id != "end":
+        ctx["node_id"] = node_id
+        _, classifiers = get_node(node_id)
+        user_input = input("> ")
+        bot_msg, node_id = process_input(user_input, classifiers, ctx)
+        print(bot_msg)
 
 
 if __name__ == "__main__":
-    bot = Chatbot(is_debug=len(sys.argv) > 1)
-    bot.start()
+    run()

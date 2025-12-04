@@ -1,0 +1,4 @@
+# [create_event]
+# AI: What can I help you with today?
+# You: ___
+# AI: Please provide the details for the event: name; start date and time; end date and time; location.

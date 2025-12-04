@@ -1,0 +1,4 @@
+# [how_is_your_day]
+# AI: What can I help you with?
+# You: ___
+# AI: Busy running the numbers, what about you?

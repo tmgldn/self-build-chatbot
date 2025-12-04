@@ -1,0 +1,4 @@
+# [can_you_help_with_calendar]
+# AI: How can I help you today?
+# You: ___
+# AI: Sure! I can help you create calendar events. Would you like to create one now?

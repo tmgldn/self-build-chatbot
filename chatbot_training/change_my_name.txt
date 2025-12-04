@@ -1,0 +1,7 @@
+# [change_my_name]
+# AI: How can I help you today?
+# You: ___
+# AI: What would you like to change your name to?
+#
+# If you need to say something like 'Change my name to Natalie' put % in place of name
+

@@ -1,0 +1,6 @@
+# [whats_my_name]
+# AI: What's your name?
+# You: I am called <name>.
+# AI: How can I help you today?
+# You: ___
+# AI: I have your name down as <name>. Would you like to change it?

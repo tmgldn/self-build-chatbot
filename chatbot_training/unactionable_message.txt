@@ -1,0 +1,11 @@
+# [unactionable_message]
+# AI: How can I help you today?
+# You: ___
+# AI: I'm sorry, but I'm not currently able to help with that.
+#
+# These are messages that the AI chatbot would not be able to answer if it can only talk about:
+#   - the things mentioned in these data file lists you're filling
+#   - questions you would be able to answer if you have read the first paragraph/data-table of every page on Wikipedia
+#
+# Example: A question like 'What country is Justin Bieber from?' or 'What are stocks and bonds?' should not be here.
+# Stuff like 'What time is it?' 'What coat am I wearing?' should though.

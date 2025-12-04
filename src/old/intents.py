@@ -1,5 +1,5 @@
 import subprocess
-from src.processing.preprocess import to_tokens
+from src.old.preprocess import to_tokens
 from src.types.types import Context
 from joblib import load
 from sklearn.metrics.pairwise import cosine_similarity

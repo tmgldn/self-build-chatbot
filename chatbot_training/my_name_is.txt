@@ -1,0 +1,6 @@
+# [my_name_is]
+# AI: What's your name?
+# You: ___
+# AI: Hello, <name>. How can I help you today?
+#
+# Put % for the persons name.

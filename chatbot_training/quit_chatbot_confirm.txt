@@ -1,0 +1,4 @@
+# [quit_chatbot_confirm]
+# AI: You're in the middle of something - are you sure you'd like to quit?
+# You: ___
+# AI: Bye!

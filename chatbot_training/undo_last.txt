@@ -1,0 +1,8 @@
+# [undo_last]
+# AI: I have changed your name to <new_name>.
+# You: ___
+# AI: The last step has been undone.
+#
+# This is a general function that can be called anywhere, so don't use any % values in here.
+# But feel free to add more specific undos that fit the profile of the application, e.g.
+# Undo create event

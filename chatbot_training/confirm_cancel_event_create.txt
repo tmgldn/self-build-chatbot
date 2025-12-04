@@ -1,0 +1,4 @@
+# [confirm_cancel_event_create]
+# AI: Would you like to cancel creating your event?
+# You: ___
+# AI: Create process cancelled. Anything else I can help you with?

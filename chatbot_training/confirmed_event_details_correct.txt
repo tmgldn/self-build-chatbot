@@ -1,0 +1,4 @@
+# [confirmed_event_details_correct]
+# AI: Here are the details for the event that will be created: <event_details>. Shall I go ahead and create it?
+# You: ___
+# AI: Your event has been successfully created. Here is the calendar file.

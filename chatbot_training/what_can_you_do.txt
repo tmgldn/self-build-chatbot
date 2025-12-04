@@ -1,0 +1,4 @@
+# [what_can_you_do]
+# AI: How can I help you today?
+# You: ___
+# AI: I can help with creating calendar events. I can also ... . What can I help you with?

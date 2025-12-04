@@ -1,0 +1,6 @@
+# [chose_theme]
+# AI: Which theme would you like to choose? <theme_name>, <theme_name>, or <theme_name>?
+# You: ___
+# AI: You have selected the <theme_name> theme.
+#
+# If you need to say something like 'Choose <theme_name> theme' put % in place of theme_name
