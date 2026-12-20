@@ -1,6 +1,4 @@
-# COMP3074 Coursework
-
-## Setup
+# Self build chatbot
 
 assuming in venv if necessary:
 
